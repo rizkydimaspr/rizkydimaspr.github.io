@@ -17,12 +17,47 @@ h2{margin:0;font-size:25px;line-height:1.1;font-weight:700}p{margin:0;color:#cfc
 ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}ol li{display:grid;grid-template-columns:14px 1fr;gap:0 10px;padding:9px 0;border-top:1px solid #333;opacity:.5}
 ol li.now,ol li.ok{opacity:1}li i{width:12px;height:12px;border-radius:50%;margin-top:6px;background:#555}li.now i{background:#34A853}li.ok i{background:var(--c)}li b{font-weight:700}li span{grid-column:2;color:#cfcfcf;font-size:15px}
 .go{background:#ff5c1c;color:#000;min-height:50px;padding:0 18px}.go:hover{background:#fff}
-.who{border-top:3px solid var(--c);background:#1c1c1c;padding:14px 16px}.who b{font-size:19px}
-@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr)}.panel{padding:16px 16px 20px;gap:10px}h2{font-size:21px}.zoom{display:none}}
+.who{position:relative;border-top:3px solid var(--c);background:#1c1c1c;padding:14px 48px 14px 16px}.who b{font-size:19px}.who p+p{margin-top:8px;color:#fff}.who button{position:absolute;right:0;top:0;width:44px;height:44px;font-size:22px}.who button:hover{color:#ff5c1c}#who:empty{display:none}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);flex:none}.tabs button{min-height:46px;border-bottom:3px solid #333;color:#cfcfcf;font-size:16px}.tabs button:hover{color:#fff}.tabs button[aria-selected=true]{color:#fff;border-color:#ff5c1c}
+#view{display:flex;flex-direction:column;gap:14px}.small{font-size:14px}
+.log{display:grid;gap:14px}.log div{display:grid;grid-template-columns:32px 1fr;gap:0 10px;align-items:start}.log svg{width:32px;height:32px;border-radius:50%;background:var(--c)}.log b{font-weight:700}.log span{color:#e4e4e4}.log .me{background:#ff5c1c;color:#000;grid-template-columns:1fr;padding:9px 13px;margin-left:42px}.log .me span{color:#000;font-weight:600}
+.ask{display:grid;gap:6px}.ask p{color:#fff;font-weight:700;margin-bottom:4px}.ask button{text-align:left;min-height:50px;padding:10px 14px;background:#fff;color:#000}.ask button:hover{background:#ff5c1c}
+.bar{display:flex;gap:18px;flex-wrap:wrap}.bar button{min-height:44px;color:#cfcfcf;text-decoration:underline;text-underline-offset:4px;font-weight:500}.bar button:hover{color:#fff}
+.min{background:#fff6e5;color:#1e2235;padding:18px 18px 20px}.min h3{margin:0 0 10px;font-size:20px;line-height:1.15}.min p{color:#1e2235;font-weight:700;margin-top:12px}.min ul{margin:4px 0 0;padding:0 0 0 18px}.min li{margin:3px 0}
+.two{display:flex;gap:6px;flex-wrap:wrap}.two .go{flex:1 1 auto}.alt{min-height:50px;padding:0 16px;background:#1c1c1c}.alt:hover{background:#fff;color:#000}
+.still *{animation-play-state:paused!important}.over{position:absolute;inset:0;z-index:4;visibility:hidden;opacity:0;transform:scale(.97);transition:.35s}.over.on{visibility:visible;opacity:1;transform:none}
+#call{background:#0b0d18;display:grid;grid-template-rows:auto minmax(0,1fr) 54px auto;padding:14px 16px;gap:12px}
+.ch{display:flex;align-items:center;gap:10px;font-weight:600}.ch i{width:10px;height:10px;border-radius:50%;background:#EA4335}.ch time{margin-left:auto;color:#cfcfcf;font-variant-numeric:tabular-nums}
+.tiles{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;min-height:0}
+.tile{position:relative;overflow:hidden;border-radius:14px;background:#222;min-height:0;box-shadow:0 0 0 0 #3ddc6f;transition:box-shadow .2s}.tile>svg{position:absolute;inset:0;width:100%;height:100%;display:block}.tile.talk{box-shadow:0 0 0 4px #3ddc6f}
+.tile>span{position:absolute;left:10px;bottom:10px;background:#000;padding:4px 10px 5px;border-radius:7px;font-weight:600;font-size:15px}.tile>span small{font-weight:500;font-size:13px;color:#cfcfcf;margin-left:6px}
+.tile .bd{animation:breathe 4.5s ease-in-out infinite;animation-delay:var(--w)}.tile .mo{opacity:0;transform-box:fill-box;transform-origin:50% 0}.tile.talk .mo{opacity:1;animation:chat .32s ease-in-out infinite alternate}.tile.talk .bd{animation:nodd .7s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(.8px)}}@keyframes nodd{50%{transform:translateY(-1.4px)}}@keyframes chat{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+.tile .ey{animation:shut 4.6s infinite;animation-delay:var(--w);opacity:0}@keyframes shut{0%,95%{opacity:0}96%,99%{opacity:1}}
+.tile.self{position:absolute;right:12px;bottom:12px;width:23%;height:27%;border:3px solid #0b0d18}
+.cc{display:grid;place-content:center;text-align:center;font-size:19px;line-height:1.35;max-width:660px;margin:0 auto;text-wrap:balance}
+.cb{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.cb button{min-height:46px;padding:0 18px;border-radius:10px;background:#262a3d}.cb button:hover,.cb [aria-pressed=true]{background:#fff;color:#000}.cb .out{background:#d93025}
+#mind{background:var(--bg);color:#1e2235;overflow:hidden}#mind>svg{position:absolute;inset:0;width:100%;height:100%}
+.ln path{fill:none;stroke:#1e2235;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;animation:flow 1s linear infinite}#mind>svg.big{inset:8% 0 16%;height:76%}
+.brain{animation:breathe 4s ease-in-out infinite}#mind:not(.on) *{animation:none!important}.lobe{fill:url(#bg);opacity:0;animation:lobe 3.2s ease-in-out infinite}.fold{fill:none;stroke:#1e2235;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round}.spark{stroke:#fff;stroke-width:.7;stroke-dasharray:5 15;animation:spark 2.6s linear infinite}
+.team .mini{width:44px;height:36px;border-radius:0;background:none;overflow:visible;stroke:#1e2235;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.team [aria-pressed=true] .mini{animation:breathe 1.6s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}@keyframes breathe{50%{transform:scale(1.05)}}@keyframes lobe{0%,45%,100%{opacity:0}20%{opacity:.85}}@keyframes spark{to{stroke-dashoffset:-20}}@media(prefers-reduced-motion:reduce){.ln path,.brain,.lobe,.spark,.team .mini{animation:none!important}}
+.card{position:absolute;width:min(31%,290px);background:#fff;border:2px solid #1e2235;border-radius:14px;padding:13px 16px 15px;line-height:1.35}.card b{display:block;color:var(--d);font-size:15px;margin-bottom:3px}
+.card:nth-of-type(1){left:3%;top:9%}.card:nth-of-type(2){right:3%;top:9%}.card:nth-of-type(3){left:3%;bottom:11%}.card:nth-of-type(4){right:3%;bottom:11%}
+.nm{position:absolute;left:0;right:0;bottom:5%;text-align:center;font-weight:700;font-size:32px;line-height:1.05}.nm small{display:block;font-weight:600;font-size:17px;margin-top:4px}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.team button{padding:7px 0 6px;background:#1c1c1c;font-size:14px;min-width:0}.team button svg{display:block;width:40px;height:40px;margin:0 auto 4px;border-radius:50%;background:var(--c)}.team button:hover{background:#333}.team button[aria-pressed=true]{background:#ff5c1c;color:#000}.dv{font-weight:600;margin:2px 0 -8px}
+.qa{border-left:0;background:#fff6e5;color:#1e2235;padding:14px 16px 16px}.qa p{color:#1e2235}.qa b{display:block;margin-top:6px;font-size:18px;line-height:1.3}.inp{display:none}
+.flow li{grid-template-columns:30px 1fr;opacity:.6}.flow li i{width:30px;height:30px;margin:0;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;background:#333;color:#fff;border-radius:50%}.flow li.now i{background:#34A853;color:#000}.flow li.ok i{background:var(--c);color:#000}.flow li div{align-self:center}.flow .own{border:2px solid #FBBC05;padding:12px;margin:6px 0;opacity:1}.flow .own.now{background:#FBBC05;color:#000}.flow .own.now span{color:#000}.flow .own i{background:#FBBC05!important;color:#000}.flow .own.now i{background:#000!important;color:#fff}.flow .two{grid-column:1/-1;margin-top:12px}.flow .own .go{background:#000;color:#fff}.flow .own .go:hover{background:#fff;color:#000}.flow .own .alt{background:#fff;color:#000}.flow .own .alt:hover{background:#000;color:#fff}
+.say{position:absolute;z-index:2;left:0;top:0;width:max-content;max-width:min(290px,72%);background:#fff;color:#1e2235;padding:11px 15px 12px;border:2px solid #1e2235;border-radius:16px;font-weight:500;line-height:1.35;pointer-events:none;visibility:hidden}.say.on{visibility:visible}.say b{display:block;font-size:14px;color:var(--c)}.say::after{content:"";position:absolute;left:var(--t);bottom:-10px;width:16px;height:16px;margin-left:-8px;background:#fff;border:solid #1e2235;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.say em{display:inline-flex;gap:4px;padding:6px 0 3px}.say em u{width:7px;height:7px;border-radius:50%;background:#1e2235;animation:blip 1s infinite}.say em u:nth-child(2){animation-delay:.15s}.say em u:nth-child(3){animation-delay:.3s}@keyframes blip{0%,70%,100%{opacity:.25}35%{opacity:1}}
+.perk{animation:perk .42s cubic-bezier(.3,1.6,.5,1)}@keyframes perk{40%{transform:translateY(-9px)}}
+@media(prefers-reduced-motion:reduce){.perk,.say em u,.tile *{animation:none!important}}
+@media(max-width:760px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,46%) minmax(0,1fr)}.panel{padding:16px 16px 20px;gap:10px}h2{font-size:21px}.zoom{display:none}.say{font-size:14px;padding:7px 11px}.say .full{display:none}.say b{font-size:15px}.tabs button{min-height:44px}#call{padding:8px;gap:6px;grid-template-rows:auto minmax(0,1fr) auto}.ch{font-size:14px}.tiles{gap:5px}.tile{border-radius:9px}.tile>span{left:5px;bottom:5px;font-size:13px;padding:2px 7px 3px}.tile>span small,.cc,.card,.ln{display:none}.tile.self{width:23%;height:34%;right:5px;bottom:5px}.cb button{min-height:44px;padding:0 13px;font-size:14px}.nm{font-size:24px;bottom:4%}#mind>svg.big{inset:0 0 auto;height:80%}.nm small{font-size:15px}.inp{display:grid;gap:10px}.inp b{color:#ffb796}.team{grid-template-columns:repeat(5,1fr)}}
 </style></head><body>
 <div class="scene"><svg id="office" viewBox="0 0 1260 910" preserveAspectRatio="xMidYMid slice" aria-label="Isometric office with AI agents at their desks"></svg>
-<div class="zoom"><button id="sky">Day</button><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div><div id="zones"></div></div>
-<div class="panel"><h2 id="h">Give the office a brief</h2><div class="briefs" id="briefs"></div><div id="who"></div><ol id="steps"></ol><div id="end" aria-live="polite"></div><p style="font-size:14px">A replay with sample work. No AI runs on this page.</p></div>
+<div class="zoom"><button id="sky">Day</button><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button></div><div id="zones"></div>
+<div class="say" id="say" aria-hidden="true"></div><div class="over" id="call"></div><div class="over" id="mind" aria-hidden="true"></div></div>
+<div class="panel"><div class="tabs" role="tablist"><button role="tab" data-tab="meet">Meeting</button><button role="tab" data-tab="work">Workflow</button><button role="tab" data-tab="mind">Brains</button></div><div id="who"></div><div id="view"></div><p class="small">A replay with sample work. No AI runs on this page.</p></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const WEB=true;
@@ -50,7 +85,11 @@ const BRIEFS=[
 {t:"A Reel for a coffee shop",plan:[["saka","Finding the angle","Angle: the quiet hour after work, not the menu."],["kirana","Writing the script","“Your day ended at five. Your evening starts here.”"],["rangga","Planning shots","Five shots: door, steam, hands, window light, full table."],["juno","Picking a slot","Thursday, 4.30 pm, when people plan the evening."]]},
 {t:"A carousel about AI at work",plan:[["bayu","Finding an idea","Idea: what a person still does when AI does the rest."],["tara","Ordering slides","Seven slides, one question on the cover."],["sekar","Writing the caption","First line asks which task you would hand over."]]},
 {t:"A Hustle Story episode",plan:[["arga","Collecting facts","Four facts to verify before anything is drawn."],["laras","Writing the beats","Eleven beats, from first failure to first customer."],["dito","Animating","Shop front, rain, then the lights come on."],["mira","Preparing the post","Hook, two short paragraphs, one question."]]}];
-let job=null,night=true;
+/* the working rule each colleague follows, taken from the real office */
+const RULE={nara:"Ends every profile with a list of what still needs checking.",galih:"Marks every guess as a guess.",saka:"Never promises sales, views or followers.",kirana:"Leaves out any price or offer the client has not confirmed.",rangga:"Lists the photos and files the client has to prepare.",juno:"Checks tone, claims and spelling before anything is posted.",wulan:"Uses only the numbers she is given.",bayu:"Checks the content library before suggesting anything.",kinan:"Counts the words, so the voice-over fits the length.",tara:"Whenever a slide mentions AI, another says what people do.",sekar:"Keeps the first line under 125 characters.",arga:"Flags every date, number and quote that needs a source.",laras:"Hides the name of a real person until the reveal, in beat nine.",dito:"Looks through at least 20 frames before a full render.",mira:"Never gives the whole story away in the caption.",bima:"A plot in the village is never used twice.",dims:"Nothing goes out before he has read it."};
+let job=null,night=true,tab="meet";
+/* who has left their desk for the meeting room: id -> [x, y, z] */
+const at={};
 const now0=performance.now();
 function agentStatus(id){
   if(id==="dims")return job&&job.i>=job.plan.length&&!job.ok?{txt:"Your call",tone:"cek"}:{txt:"Deciding",tone:"routine"};
@@ -116,7 +155,7 @@ function personSVG(id){
   const L = LOOK[id], hc = L.hc;
   let hair = `<path d="M-12,-44 a12,12 0 0 1 24,0 v-1 q-12,-8 -24,1z" fill="${hc}"/>`;
   if(L.hair === "bun") hair += `<circle cx="0" cy="-59" r="5.5" fill="${hc}" stroke="${K.ink}" stroke-width="1.2"/>`;
-  if(L.hair === "long") hair = `<path d="M-12.5,-44 a12.5,12.5 0 0 1 25,0 v17 h-5 v-12 h-15 v12 h-5z" fill="${hc}"/>`;
+  if(L.hair === "long") hair = `<path d="M-12.5,-44 a12.5,12.5 0 0 1 25,0 v17 h-5 v-18 q-7.5,-3.5 -15,0 v18 h-5z" fill="${hc}"/>`;
   if(L.hair === "curly") hair = [-9,-3,3,9].map(cx => `<circle cx="${cx}" cy="-52" r="5.5" fill="${hc}"/>`).join("") + `<path d="M-12,-46 a12,12 0 0 1 24,0z" fill="${hc}"/>`;
   if(L.hair === "beanie") hair = `<path d="M-12.5,-45 a12.5,12 0 0 1 25,0 z" fill="${K.yellow}" stroke="${K.ink}" stroke-width="1.3"/><rect x="-13" y="-47" width="26" height="5" rx="2.5" fill="${K.yellow}" stroke="${K.ink}" stroke-width="1.3"/><circle cx="0" cy="-58" r="3.4" fill="${K.yellow}" stroke="${K.ink}" stroke-width="1.2"/>`;
   const torso = L.blazer
@@ -154,6 +193,8 @@ function agentUnit(id){
   s += `</g>`;
   return {depth: x + y + (sp.t === "stand" ? 0.6 : 0.3), svg: s};
 }
+/* meeting room: the first chair, at the head of the table, is for the person who decides */
+const CHAIRS=[[9.15,11.3],[9.95,10.15],[10.95,10.15],[11.95,10.15],[12.95,10.15]],PLATES=[[9.7,11.62],[10.0,10.95],[10.95,10.95],[11.9,10.95],[12.75,10.95]];
 function furnitureItems(){
   const out = [];
   for(const t of TABLES){
@@ -311,7 +352,7 @@ function buildScene(){
   // meeting room
   items.push({depth: 11.2+9, svg: glassY(9, 8.5, 14, 2.4) + box(10.4,9.08,0.5,1.8,0.08,1.1,K.dark,"#2E3249","#3A3F57")});
   items.push({depth: 8.5+11.2, svg: glassX(8.5, 9, 13.5, 2.4)});
-  items.push({depth: 11.25+11.25, svg: `<g>` + [[10.0,10.0,K.blue],[11.2,10.0,K.green],[12.4,10.0,K.yellow]].map(([x,y,c])=>box(x,y,0,0.5,0.45,0.85,c)).join("") + box(9.6,10.6,0,3.6,1.3,0.75,K.white,"#DCE1EA","#E9EDF4") + [[10.0,12.15,K.red],[11.2,12.15,K.purple],[12.4,12.15,K.teal]].map(([x,y,c])=>box(x,y,0,0.5,0.45,0.5,c)).join("") + `</g>`});
+  items.push({depth: 11.25+11.25, svg: `<g>` + CHAIRS.map(([x,y],i)=>box(x-.3,y-.36,0,.6,.45,.85,[K.yellow,K.blue,K.green,K.orange,K.purple][i])).join("") + `<g id="seated"></g>` + box(9.6,10.6,0,3.9,1.3,0.75,K.white,"#DCE1EA","#E9EDF4") + `<g id="plates"></g>` + [[10.0,12.15,K.red],[11.2,12.15,K.purple],[12.4,12.15,K.teal]].map(([x,y,c])=>box(x,y,0,0.5,0.45,0.5,c)).join("") + `</g>`});
   items.push({depth: 14+11.2, svg: glassX(14, 9, 13.5, 2.4)});
   items.push({depth: 11.2+13.6, svg: glassY(13.5, 8.5, 10.4, 2.4) + glassY(13.5, 11.6, 14, 2.4)});
   { const [mx, my] = P(11.7, 13.5, 2.05); items.push({depth: 12+13.6, svg: `<g transform="matrix(0.866 0.5 0 1 ${mx.toFixed(1)} ${my.toFixed(1)})"><rect id="meetSignBg" x="0" y="0" width="86" height="19" rx="9.5" fill="${K.teal}"/><text id="meetSign" x="10" y="13.5" font-family="Outfit, sans-serif" font-weight="700" font-size="10" fill="#fff">Meeting Room</text></g>`}); }
@@ -375,7 +416,7 @@ function buildScene(){
   items.push({depth: 16.3+23.5, svg: beanbag(15.7, 24.2, K.orange) });
   items.sort((a,b) => a.depth - b.depth);
   s += items.map(i => i.svg).join("");
-  s += `<g id="titik"></g><g id="tokens"></g><g id="labels"></g><g id="bubbles"></g>`;
+  s += `<g id="titik"></g><g id="tokens"></g><g id="movers"></g><g id="labels"></g><g id="bubbles"></g>`;
   svg.innerHTML = s;
   svg.querySelectorAll(".agent-hit").forEach(el => {
     el.addEventListener("click", () => openAgent(el.dataset.agent));
@@ -385,7 +426,7 @@ function buildScene(){
   setupPanZoom();
 }
 
-function headPoint(id){ const [cx, cy] = SEAT(id); const [x,y] = P(cx, cy, SEATZ(id)); return [x, y+4-58]; }
+function headPoint(id){ const [cx, cy, cz] = at[id] || [...SEAT(id), SEATZ(id)]; const [x,y] = P(cx, cy, cz); return [x, y+4-58]; }
 let vb = [...VB_FULL], vbAnim = null, dragMoved = false;
 function vbAR(){ const base = VB_FULL[2] / VB_FULL[3]; if(!WEB) return base; const r = $("#office")?.getBoundingClientRect(); return r && r.width > 50 && r.height > 50 ? r.width / r.height : base; }
 const vbMaxW = () => Math.min(VB_FULL[2], VB_FULL[3] * Math.max(vbAR(), VB_FULL[2] / VB_FULL[3]));
@@ -394,7 +435,7 @@ let pendingVB = null, gesture = false, wheelTimer = null;
 function previewVB(t){ const svg = $("#office"), r = svg.getBoundingClientRect(), k = Math.max(vb[2] / r.width, vb[3] / r.height);
   pendingVB = t; gesture = true; svg.style.transform = `translate(${((vb[0] - t[0]) / k).toFixed(1)}px, ${((vb[1] - t[1]) / k).toFixed(1)}px)`; }
 function commitVB(){ if(!pendingVB) return; const svg = $("#office"), t = pendingVB; pendingVB = null; gesture = false; svg.style.transform = ""; setVB(t); }
-function setVB(v){ vb = v; const svg = $("#office"); svg.setAttribute("viewBox", v.map(n => n.toFixed(1)).join(" ")); svg.style.touchAction = canPan() ? "none" : "pan-y"; }
+function setVB(v){ vb = v; const svg = $("#office"); svg.setAttribute("viewBox", v.map(n => n.toFixed(1)).join(" ")); placeSay(); svg.style.touchAction = canPan() ? "none" : "pan-y"; }
 function clampVB([x,y,w]){ const ar = vbAR(); w = Math.min(vbMaxW(), Math.max(300, w)); const h = w / ar;
   x = Math.min(VB_FULL[2]-w, Math.max(0, x)); y = h >= VB_FULL[3] ? (VB_FULL[3]-h)/2 : Math.min(VB_FULL[3]-h, Math.max(0, y)); return [x,y,w,h]; }
 function zoomAt(f, cx, cy){ const [x,y,w] = vb; const nw = Math.min(vbMaxW(), Math.max(300, w*f)); const r = nw / w; setVB(clampVB([cx - (cx-x)*r, cy - (cy-y)*r, nw])); }
@@ -408,11 +449,13 @@ const ZONES = {
   papan: {name:"Boards", vb: () => { const [x,y,w] = zoneVB(4.2,0,11.6,0.6); return [x, y-40, w]; }},
   studio:{name:"Creator Room", vb: () => zoneVB(12.3,0.3,19.8,7.2)},
   dims:  {name:"Dims' room", vb: () => zoneVB(20.2,0,24,7.7)},
+  meet:  {name:"Meeting room", vb: () => zoneVB(8.6,8.6,14,13.6)},
   lounge:{name:"Lounge", vb: () => zoneVB(0.2,8.8,14,15.8)},
   hustle:{name:"Hustle Story", vb: () => zoneVB(16.5,9.6,24,16)},
   lobby: {name:"Lobby", vb: () => zoneVB(24,1,31,16)},
   bersama:{name:"Shared space", vb: () => zoneVB(1,16.5,23,25)}
 };
+function look(z){ document.querySelectorAll("#zones button").forEach(x => { const on = x.dataset.zone === z; x.setAttribute("aria-pressed", String(on)); if(on) x.parentNode.scrollTo({left: x.offsetLeft - 60, behavior: reduce ? "auto" : "smooth"}); }); animateTo(ZONES[z].vb()); }
 function svgPoint(e){ const svg = $("#office"), m = svg.getScreenCTM(); if(m){ const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()); return [p.x, p.y]; } const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left)/r.width*vb[2], vb[1] + (e.clientY - r.top)/r.height*vb[3]]; }
 function setupPanZoom(){
   const svg = $("#office");
@@ -436,9 +479,9 @@ function setupPanZoom(){
   $("#zout").addEventListener("click", () => animateTo([vb[0]-vb[2]*0.25, vb[1]-vb[3]*0.25, vb[2]*1.5]));
   const bar = $("#zones");
   bar.innerHTML = Object.entries(ZONES).map(([k,z]) => `<button type="button" data-zone="${k}" aria-pressed="${k==="semua"}">${esc(z.name)}</button>`).join("");
-  bar.querySelectorAll("[data-zone]").forEach(b => b.addEventListener("click", () => { bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x===b))); animateTo(ZONES[b.dataset.zone].vb()); }));
+  bar.querySelectorAll("[data-zone]").forEach(b => b.addEventListener("click", () => look(b.dataset.zone)));
   setVB(clampVB(ZONES.semua.vb()));
-  if(WEB){ let first = true; const fit = () => { commitVB(); setVB(clampVB(first ? ZONES.semua.vb() : vb)); };
+  if(WEB){ let first = true; const fit = () => { commitVB(); const z = $("#zones [aria-pressed=true]")?.dataset.zone; vbAnim = null; setVB(clampVB(first ? ZONES.semua.vb() : z ? ZONES[z].vb() : vb)); };
     if(window.ResizeObserver) new ResizeObserver(() => { fit(); first = false; }).observe(svg); else { addEventListener("resize", fit); requestAnimationFrame(fit); } }
 }
 function stepVB(now){
@@ -454,7 +497,7 @@ let labelCache = "";
 function drawLabels(){
   const statuses = {};
   for(const id of [...Object.keys(DESKS), "dims"]) statuses[id] = agentStatus(id);
-  const sig = JSON.stringify(statuses);
+  const sig = JSON.stringify([statuses, Object.keys(at)]);
   if(sig === labelCache) return statuses;
   labelCache = sig;
   const L = $("#labels"); L.textContent = "";
@@ -471,7 +514,7 @@ function drawLabels(){
     }
     const r = {x0: x - W/2, x1: x + W/2, y0: y - 36, y1: y - 12}; placed.push(r); return [r.x0, r.y0, false];
   };
-  const order = allIds.map(k => [k, headPoint(k)[1]]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
+  const order = allIds.filter(k => !at[k]).map(k => [k, headPoint(k)[1]]).sort((a, b) => a[1] - b[1]).map(a => a[0]);
   for(const id of order){
     const st = statuses[id], A = AGENTS[id], col = DIVCOL[A.div];
     const [x,y] = headPoint(id);
@@ -499,7 +542,7 @@ function drawLabels(){
   }
   const B = $("#bubbles"); B.textContent = "";
   for(const id of Object.keys(DESKS)){
-    if(statuses[id].tone !== "work") continue;
+    if(statuses[id].tone !== "work" || at[id]) continue;
     const [x,y] = headPoint(id);
     const t = document.createElementNS(NS,"text"); t.textContent = statuses[id].txt + "...";
     t.setAttribute("font-family","Outfit, sans-serif"); t.setAttribute("font-weight","700"); t.setAttribute("font-size","13"); t.setAttribute("fill", K.ink);
@@ -580,34 +623,177 @@ function paint(st){const key=JSON.stringify([st,!!job&&job.i>=job.plan.length&&!
 function sky(){const f=(q,a,v)=>document.querySelectorAll(q).forEach(e=>e.setAttribute(a,v)),d=!night;f(".winfill","fill",d?K.sky:"#2B3160");f(".skybg","fill",d?"#BFE3FF":"#1E2552");f(".cityfar","fill",d?"#D9E8F8":"#2C3468");f(".citynear","fill",d?"#AFC8E8":"#222956");f(".citywin","opacity",d?".18":".9");f(".clouds","opacity",d?"1":".12");f(".sun","fill",d?K.yellow:"#F4F1E0");f(".stars","opacity",d?"0":"1");$("#sky").textContent=d?"Night":"Day"}
 /* ---- panel ---- */
 const col=id=>DIVCOL[AGENTS[id].div];
-function openAgent(id){const A=AGENTS[id];$("#who").innerHTML=`<div class="who" style="--c:${col(id)}"><b>${A.name}</b><br>${A.role}<p>${A.desc}</p></div>`}
-function show(){
-  $("#briefs").innerHTML=BRIEFS.map((b,i)=>`<button data-b="${i}" aria-pressed="${!!job&&job.t===b.t}">${b.t}</button>`).join("");
-  $("#steps").innerHTML=job?job.plan.map(([id,v,out],k)=>`<li class="${k<job.i?"ok":k===job.i?"now":""}" style="--c:${col(id)}"><i></i><div><b>${AGENTS[id].name}</b> ${v.toLowerCase()}</div>${k<job.i?`<span>${out}</span>`:""}</li>`).join(""):"";
-  $("#end").innerHTML=!job?"":job.ok?"<p>Approved and scheduled. Try another brief, or click anyone in the office.</p>":job.i>=job.plan.length?'<p style="margin-bottom:10px">It stops here until a person says yes. You are Dims for a moment.</p><button class="go" id="yes">Approve it</button>':""}
-let tm;function run(i){clearTimeout(tm);$("#who").innerHTML="";job={...BRIEFS[i],i:0,ok:false};show();const go=()=>{const a=job.plan[job.i][0];job.i++;flyToken(a,job.i<job.plan.length?job.plan[job.i][0]:"dims");lastSec=-1;show();if(job.i<job.plan.length)tm=setTimeout(go,3400)};lastSec=-1;tm=setTimeout(go,3400)}
-$("#briefs").onclick=e=>{const b=e.target.closest("[data-b]");if(b)run(+b.dataset.b)};
-$("#end").onclick=e=>{if(e.target.id!=="yes")return;job.ok=true;lastSec=-1;flyToken("dims",job.plan.at(-1)[0]);show()};
+const face=id=>`<svg viewBox="-17 -62 34 34" aria-hidden="true">${personSVG(id)}</svg>`;
+/* click anyone: during a meeting a small card, otherwise their brain */
+function openAgent(id){if(tab==="meet"&&meet){const A=AGENTS[id];$("#who").innerHTML=`<div class="who" style="--c:${col(id)}"><b>${A.name}</b><br>${A.role}<p>${A.desc}</p><button aria-label="Close">×</button></div>`;$(".panel").scrollTo({top:0,behavior:reduce?"auto":"smooth"})}else{who=id;openTab("mind")}}
+$("#who").onclick=e=>{if(e.target.closest("button"))$("#who").innerHTML=""};
+const down=()=>{const p=$(".panel");p.scrollTo({top:p.scrollHeight,behavior:reduce?"auto":"smooth"})};
+function openTab(t){if(tab==="meet"&&t!=="meet")leave();tab=t;$("#who").innerHTML="";lastSec=-1;kick();$("#mind").classList.toggle("on",t==="mind");
+  if(t==="mind")think(who);else show();$(".panel").scrollTo({top:0});if(t==="work"&&!job)start(BRIEFS[0]);else if(t==="meet")look("semua")}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+function show(){document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));$("#view").innerHTML={meet:meetView,work:workView,mind:mindView}[tab]()}
+
+/* ---- meeting: agents leave their desks, talk in turn, and wait for the visitor to decide ---- */
+/* do: what each person brings back to the desk after that decision */
+const MEETS=[
+{t:"A coffee shop, empty at four",job:"The coffee shop week",who:["saka","kirana","rangga","juno"],
+ verb:{saka:"Setting the angle",kirana:"Writing the script",rangga:"Planning shots",juno:"Booking the slots"},base:{saka:"Angle: four o’clock, when the shop is quiet."},
+ rounds:[
+ {talk:[["saka","The shop is full at eight and empty at four. I would spend the whole week on that one hour."],["kirana","Then we need a person in it. The regular by the window, or the barista."]],q:"Who should the week follow?",
+  a:[{say:"Follow the regular.",re:[["kirana","Good. We open on her bag landing on the chair. The coffee can wait."],["rangga","I’ll keep the camera at table height, so you feel you sat down with her."]],dec:"The week follows a regular, not the menu.",do:{kirana:"“Same seat, same hour. Today she brought a friend.”",rangga:"Five shots from table height, window light only."}},
+     {say:"Follow the barista.",re:[["kirana","He knows who orders what. Half the script is already in his head."],["rangga","Close on the hands, then. The steam does the rest."]],dec:"The week follows the barista.",do:{kirana:"“He starts your order when he sees you cross the street.”",rangga:"Five shots of hands, steam and the door."}}]},
+ {talk:[["juno","Three posts fit this week if the script is ready tomorrow. Do we mention a price?"],["saka","I would rather not. The owner has not confirmed any offer."]],q:"Mention a price?",
+  a:[{say:"No price. Invite them to sit down.",re:[["saka","Then the last line is an invitation, not an offer."],["juno","I’ll post at half past three, just before the quiet starts."]],dec:"No price. Every post ends with an invitation.",do:{juno:"Three posts, each at 3.30 pm."}},
+     {say:"Ask the owner first.",re:[["juno","I’ll keep the last slot open until the owner answers."],["kirana","And I’ll write two endings, so we lose no time."]],dec:"The owner confirms the price before the last post.",do:{juno:"Two posts booked, one slot held for the owner."}}]}]},
+{t:"What to say about AI",job:"The post about AI",who:["bayu","kinan","tara","sekar"],
+ verb:{bayu:"Checking the library",kinan:"Writing the script",tara:"Ordering slides",sekar:"Writing the caption"},base:{bayu:"Not used before. Safe to make."},
+ rounds:[
+ {talk:[["bayu","Everyone posts what AI can do. I would post the part we never hand over."],["tara","I see it as a carousel. A question on the cover, one honest answer per slide."],["kinan","Or a Reel. A brief comes in at nine, and we follow it through the office."]],q:"Carousel or Reel?",
+  a:[{say:"Make it a carousel.",re:[["tara","Seven slides. The last one shows who signs off."],["sekar","The caption can ask which task you would keep for yourself."]],dec:"A carousel of seven slides.",do:{tara:"Seven slides, one question on the cover."}},
+     {say:"Make it a Reel.",re:[["kinan","Fifty-five seconds is about 120 words. I’ll keep it under that."],["bayu","And we can film this office instead of drawing one."]],dec:"A 55 second Reel, filmed in this office.",do:{kinan:"118 words, from the brief at nine to the approval."}}]},
+ {talk:[["kinan","One risk. If we only show the agents, it looks like nobody is in charge."],["sekar","We can say it in the first line, or save it for the end."]],q:"When does the human appear?",
+  a:[{say:"In the first line.",re:[["sekar","“Sixteen agents work here. One person can say no.” That is the opening."]],dec:"Open with the person who decides.",do:{sekar:"“Sixteen agents work here. One person can say no.”"}},
+     {say:"Save it for the end.",re:[["kinan","Then the whole piece builds up to the moment you approve it."]],dec:"End on the approval.",do:{sekar:"“Wait for the last part. That is the job AI does not get.”"}}]}]},
+{t:"The next Hustle Story",job:"The next Hustle Story",who:["arga","laras","dito","mira"],
+ verb:{arga:"Collecting facts",laras:"Writing the beats",dito:"Animating",mira:"Preparing the post"},base:{},
+ rounds:[
+ {talk:[["arga","Two stories are ready. A parking attendant who opens a repair shop, or a founder who failed three times."],["laras","The first is fiction, and we label it. The second is real, so every number needs a source."]],q:"Which one do we tell?",
+  a:[{say:"The parking attendant.",re:[["laras","He saves his coins in a helmet. That gives me a picture for every beat."],["dito","One street lamp, light rain, then the shutter goes up."]],dec:"The parking attendant, labelled as fiction.",do:{arga:"What a small repair shop needs on day one.",laras:"Eleven beats, from the helmet to the first customer.",dito:"Street lamp, rain, then the shutter goes up."}},
+     {say:"The real founder.",re:[["arga","I’ll flag every date and number before anyone draws."],["laras","And the name stays hidden until beat nine."]],dec:"The real founder. Facts are checked before drawing.",do:{arga:"Every date and number flagged for a source.",laras:"Eleven beats. The name arrives in beat nine.",dito:"Three closed doors, then one that opens."}}]},
+ {talk:[["mira","It goes out on both apps. How much of the ending goes in the caption?"],["dito","Give it away and nobody waits for my last scene."]],q:"Hint at the ending?",
+  a:[{say:"Not a word.",re:[["mira","Then the first line asks a question that only the video answers."]],dec:"The caption keeps the ending secret.",do:{mira:"One question that only the video answers."}},
+     {say:"Give one detail.",re:[["mira","One object, no explanation. Just enough to make people wait."]],dec:"The caption hints with one detail.",do:{mira:"One detail from the last scene, no explanation."}}]}]}];
+let meet=null,talkT=0,voice=false;
+const synth=window.speechSynthesis,TUNE={saka:[.85,1],kirana:[1.15,1],rangga:[.75,.97],juno:[1,1.06],bayu:[.95,1.04],kinan:[1.25,1.02],tara:[1.1,.96],sekar:[1.3,1],arga:[.8,1],laras:[1.05,.95],dito:[.7,.98],mira:[1.2,1.04]};
+const movers=[];
+const home=id=>document.querySelector(`.agent-hit .bob[data-id="${id}"]`);
+const footOf=p=>{const[x,y]=P(...p);return[x,y+4]};
+function sit(id){const[x,y]=footOf(at[id]),g=document.createElementNS(NS,"g");g.id="s-"+id;g.setAttribute("class","agent-hit");g.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);g.innerHTML=`<g>${personSVG(id)}</g>`;g.onclick=()=>openAgent(id);
+  /* the head of the table sits lowest, so it is drawn last */
+  const box=$("#seated");id==="dims"?box.append(g):box.insertBefore(g,$("#s-dims"))}
+function go(id,to,wait){const from=at[id]||[...SEAT(id),SEATZ(id)];home(id).style.visibility="hidden";$("#s-"+id)?.remove();
+  for(let i=movers.length;i--;)if(movers[i].id===id){movers[i].el.remove();movers.splice(i,1)}
+  if(to)at[id]=to;else delete at[id];
+  const end=()=>{if(to)sit(id);else home(id).style.visibility=""};if(reduce)return end();
+  const el=document.createElementNS(NS,"g");el.innerHTML=personSVG(id);const a=footOf(from),b=footOf(to||from.length&&[...SEAT(id),SEATZ(id)]);el.setAttribute("transform",`translate(${a})`);$("#movers").append(el);
+  movers.push({id,el,a,b,t0:performance.now()+wait,end})}
+function stepMovers(now){for(let i=movers.length;i--;){const m=movers[i],k=Math.max(0,(now-m.t0)/820);if(k>=1){m.el.remove();movers.splice(i,1);m.end();lastSec=-1;continue}
+  const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;m.el.setAttribute("transform",`translate(${(m.a[0]+(m.b[0]-m.a[0])*e).toFixed(1)} ${(m.a[1]+(m.b[1]-m.a[1])*e-Math.sin(k*Math.PI)*95).toFixed(1)}) rotate(${(Math.sin(k*Math.PI*2)*7).toFixed(1)})`)}}
+function gather(ids){const all=["dims",...ids];for(const id of Object.keys(at))if(!all.includes(id))go(id,null,0);
+  all.forEach((id,i)=>{const[x,y]=CHAIRS[i];go(id,[x,y,.78],150+i*130)});
+  $("#plates").innerHTML=all.map((id,i)=>{const[x,y]=PLATES[i],n=i?AGENTS[id].name:"You",w=.2+n.length*.115,[a,b]=P(x,y,1.0);return box(x,y,.75,w,.06,.27,"#fff","#fff","#DCE1EA")+`<g transform="matrix(.866 .5 0 1 ${a.toFixed(1)} ${b.toFixed(1)})"><text x="3.4" y="8.6" font-family="Outfit, sans-serif" font-weight="700" font-size="7" fill="${i?K.ink:"#C93A12"}">${n}</text></g>`}).join("");
+  $("#meetSign").textContent="In a meeting";$("#meetSignBg").setAttribute("fill",K.coral);lastSec=-1;kick()}
+function leave(){clearTimeout(talkT);later=null;synth?.cancel();hush();meet=null;callOff();if(!Object.keys(at).length)return;Object.keys(at).forEach((id,i)=>go(id,null,i*90));$("#plates").innerHTML="";$("#meetSign").textContent="Meeting Room";$("#meetSignBg").setAttribute("fill",K.teal);lastSec=-1;kick()}
+/* the bubble is page text over the drawing, so it stays the same size at any zoom */
+/* ---- the video call: everyone in their own window, the visitor in the small one ---- */
+let calling=false,callFrom=0;
+const BACK=[
+ `<rect x="-46" y="-86" width="38" height="40" rx="2" fill="#1E2552" stroke="#1E2235" stroke-width="1.4"/><circle cx="-18" cy="-76" r="4.5" fill="#F4F1E0"/><path d="M-46,-54 h7 v-9 h8 v5 h9 v-10 h7 v14 h7 v8 h-38z" fill="#2C3468"/><path d="M-27,-86 v40" stroke="#1E2235" stroke-width="1.4"/>`,
+ `<path d="M22,-62 h36 M22,-42 h36" stroke="#1E2235" stroke-width="2.4"/><g stroke="#1E2235"><rect x="25" y="-77" width="5" height="14" fill="#EA4335"/><rect x="30" y="-75" width="5" height="12" fill="#4285F4"/><rect x="35" y="-78" width="4" height="15" fill="#FBBC05"/><rect x="28" y="-55" width="5" height="12" fill="#34A853"/><rect x="33" y="-57" width="5" height="14" fill="#8E6CF1"/><circle cx="48" cy="-48" r="5" fill="#fff"/></g>`,
+ `<g stroke="#1E2235"><rect x="-54" y="-84" width="36" height="30" rx="2" fill="#fff" stroke-width="1.4"/><rect x="-50" y="-80" width="9" height="8" fill="#FBBC05"/><rect x="-39" y="-80" width="9" height="8" fill="#FF6FA5"/><rect x="-50" y="-69" width="9" height="8" fill="#BFE3FF"/><rect x="-39" y="-69" width="9" height="8" fill="#C8F0D2"/></g>`,
+ `<g transform="translate(66 -12)"><path d="M0,0 C-26,-18 -20,-44 -6,-52 C-4,-36 -2,-18 0,0z" fill="#3DBE6B" stroke="#1E2235" stroke-width="1.3"/><path d="M0,0 C22,-14 26,-40 10,-50 C6,-34 3,-16 0,0z" fill="#23934B" stroke="#1E2235" stroke-width="1.3"/><path d="M0,0 C-8,-24 0,-52 4,-62 C10,-44 8,-20 0,0z" fill="#3DBE6B" stroke="#1E2235" stroke-width="1.3"/></g>`];
+const WALLS={klien:["#DCE8FF","#CFE0FF","#E6EEFF","#D3E2FB"],studio:["#FFE0EE","#FFD3E6","#FFE8F2","#FBD9E8"],hustle:["#EAE0F6","#E1D4F2","#F0E8F9","#E4DAF3"],pimpinan:["#F1DDB8"]};
+/* a person with a mouth that moves and eyes that blink */
+const actor=id=>`<g class="bd">${personSVG(id)}<ellipse class="mo" cx="0" cy="-34.6" rx="3" ry="2.6" fill="#7A1F2B" stroke="${K.ink}"/><g class="ey"><rect x="-7" y="-42.4" width="14" height="4.8" fill="${LOOK[id].skin}"/><path d="M-6.4,-40 h4.4 M2,-40 h4.4" stroke="${K.ink}" stroke-width="1.4"/></g></g>`;
+const tileOf=(id,i)=>`<div class="tile${id==="dims"?" self":""}" data-who="${id}" style="--w:-${i*1.3}s"><svg viewBox="${i===3?-34:-60} -72 120 78" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="-200" y="-200" width="400" height="300" fill="${WALLS[AGENTS[id].div][id==="dims"?0:i]}"/>${id==="dims"?"":BACK[i]}${actor(id)}</svg><span>${id==="dims"?"You":AGENTS[id].name}<small>${id==="dims"?"":AGENTS[id].role}</small></span></div>`;
+function callOn(){if(!meet)return;const el=$("#call");calling=true;el.innerHTML=`<div class="ch"><i></i>${meet.M.t}<time id="clk"></time></div><div class="tiles">${meet.M.who.map(tileOf).join("")}${tileOf("dims",0)}</div><div class="cc" id="cc"></div><div class="cb">${synth?`<button data-voice aria-pressed="${voice}">${voice?"Voices off":"Voices on"}</button>`:""}<button data-room>See the room</button><button class="out" data-new>Leave</button></div>`;el.classList.add("on");tick();if(sayer)tell(sayer,meet.now)}
+function callOff(){calling=false;$("#call").classList.remove("on")}
+let tickT=0,later=null;
+function tick(){clearTimeout(tickT);const c=$("#clk");if(!c||!calling||document.body.classList.contains("still"))return;const s=Math.floor((performance.now()-meet.at)/1000);c.textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");tickT=setTimeout(tick,1000)}
+function tell(id,text){if(meet)meet.now=text;document.querySelectorAll(".tile").forEach(t=>t.classList.toggle("talk",!!text&&t.dataset.who===id));const c=$("#cc");if(c){c.textContent=text||"";c.classList.toggle("on",!!text)}}
+let sayer=null;
+function placeSay(){const el=$("#say");if(!sayer||!el)return;const svg=$("#office"),m=svg.getScreenCTM(),q=$(".scene").getBoundingClientRect();if(!m)return;const[hx,hy]=headPoint(sayer),x=hx*m.a+m.e-q.left,y=hy*m.d+m.f-q.top,w=el.offsetWidth,h=el.offsetHeight,l=Math.max(10,Math.min(q.width-w-10,x-w*.4)),t=Math.max(10,y-h-16);
+  el.style.transform=`translate(${l.toFixed(0)}px,${t.toFixed(0)}px)`;el.style.setProperty("--t",Math.max(22,Math.min(w-22,x-l)).toFixed(0)+"px")}
+function hush(){sayer=null;$("#say").classList.remove("on");tell()}
+function bubble(id,text){sayer=id;const el=$("#say");el.style.setProperty("--c",{klien:"#1D5FD0",studio:"#C22A67",hustle:"#74518F"}[AGENTS[id].div]);el.innerHTML=`<b>${AGENTS[id].name}</b>${text?`<span class="full">${text}</span>`:"<em><u></u><u></u><u></u></em>"}`;placeSay();el.classList.add("on");tell(id,text)}
+function begin(i){later=null;clearTimeout(talkT);synth?.cancel();clearTimeout(tm);job=null;hush();const M=MEETS[i];meet={M,r:0,log:[],picks:[],queue:[...M.rounds[0].talk],ask:false,end:false,at:performance.now()};gather(M.who);look("meet");callOff();show();talkT=setTimeout(()=>{callOn();talkT=setTimeout(next,900)},reduce?300:2300)}
+function next(){clearTimeout(talkT);if(!meet)return;const m=meet;
+  if(!m.queue.length){hush();if(m.answered){m.answered=false;m.r++;if(m.r<m.M.rounds.length)m.queue=[...m.M.rounds[m.r].talk];else{m.end=true;show();setTimeout(down,60);return}}else{m.ask=true;show();setTimeout(down,60);return}}
+  const[id]=m.queue[0];bubble(id,"");talkT=setTimeout(speak,650)}
+function speak(){clearTimeout(talkT);if(!meet)return;if(!seen){later=speak;return}const m=meet,[id,text]=m.queue.shift();m.log.push([id,text]);bubble(id,text);show();setTimeout(down,60);
+  const g=$("#s-"+id)?.firstChild;if(g){g.classList.remove("perk");void g.getBoundingClientRect();g.classList.add("perk")}
+  let gone=false;const on=()=>{if(gone||meet!==m)return;gone=true;next()};
+  const lang=voice&&synth?.getVoices().filter(v=>/^en/i.test(v.lang));
+  if(lang&&lang.length){const u=new SpeechSynthesisUtterance(text),n=meet.M.who.indexOf(id);u.voice=lang[n%lang.length];u.lang=u.voice.lang;[u.pitch,u.rate]=TUNE[id]||[1,1];u.onend=()=>{if(!gone&&meet===m){clearTimeout(talkT);talkT=setTimeout(on,350)}};synth.speak(u);talkT=setTimeout(on,4000+text.length*110)}
+  else talkT=setTimeout(on,1500+text.length*42)}
+/* jump to the next line, or straight to the question */
+function skip(){if(!meet||meet.ask||meet.end)return;synth?.cancel();clearTimeout(talkT);while(meet.queue.length)meet.log.push(meet.queue.shift());next()}
+function answer(k){const m=meet,a=m.M.rounds[m.r].a[k];m.log.push(["dims",a.say]);tell("dims",a.say);m.picks.push(a);m.ask=false;m.answered=true;m.queue=[...a.re];show();setTimeout(down,60);talkT=setTimeout(next,1500)}
+const tasks=m=>{const out=Object.assign({},m.M.base,...m.picks.map(p=>p.do));return m.M.who.filter(id=>out[id]).map(id=>[id,m.M.verb[id],out[id]])};
+function meetView(){const m=meet;
+  if(!m)return`<h2>Join a video call</h2><p>Pick a topic. The agents join the call, talk it through, and you decide.</p><div class="briefs">${MEETS.map((x,i)=>`<button data-m="${i}">${x.t}</button>`).join("")}</div>`;
+  const log=`<div class="log" aria-live="polite">${m.log.map(([id,t])=>id==="dims"?`<div class="me"><span>${t}</span></div>`:`<div style="--c:${col(id)}">${face(id)}<p><b>${AGENTS[id].name}</b><br><span>${t}</span></p></div>`).join("")}</div>`;
+  const q=m.M.rounds[m.r];
+  return`<h2>${m.M.t}</h2>${m.log.length?"":"<p>The call is starting. They bring the ideas, you decide.</p>"}${log}`+
+  (m.end?`<div class="min"><h3>Minutes of the meeting</h3><p>Decided</p><ul>${m.picks.map(p=>`<li>${p.dec}</li>`).join("")}</ul><p>To do</p><ul>${tasks(m).map(([id,v])=>`<li><b>${AGENTS[id].name}</b> ${v.toLowerCase()}</li>`).join("")}</ul></div><button class="go" data-send>Send everyone to work</button>`
+  :m.ask?`<div class="ask"><p>${q.q}</p>${q.a.map((a,i)=>`<button data-a="${i}">${a.say}</button>`).join("")}</div>`:"")+
+  `<div class="bar">${m.ask||m.end?"":"<button data-skip>Skip ahead</button>"}${calling?"":"<button data-call>Back to the call</button>"}<button data-new>Other topics</button></div>`}
+
+/* ---- brief: one job walks from desk to desk and stops at the founder ---- */
+function workView(){const n=job?job.plan.length:0,done=job&&job.i>=n,wait=done&&!job.ok;
+  return`<h2>${job?.fromMeet?job.t:"One brief, one path"}</h2>${job?.fromMeet?"":`<div class="briefs">${BRIEFS.map((b,i)=>`<button data-b="${i}" aria-pressed="${!!job&&job.t===b.t}">${b.t}</button>`).join("")}</div>`}`+
+  (job?`<ol class="flow" aria-live="polite">${job.plan.map(([id,v,out],k)=>`<li class="${k<job.i?"ok":k===job.i?"now":""}" style="--c:${col(id)}"><i>${k<job.i?"✓":k+1}</i><div><b>${AGENTS[id].name}</b> ${(job.again===k&&k===job.i?"Making a second version":v).toLowerCase()}</div>${k<job.i?`<span>${out}${job.again===k?" Second version, shorter.":""}</span>`:""}</li>`).join("")}
+  <li class="own ${wait?"now":job.ok?"ok":""}"><i>${job.ok?"✓":n+1}</i><div><b>Owner’s desk</b></div><span>${job.ok?"Checked and approved.":wait?"It stops here until a person says yes. You are the owner for a moment.":"Nothing goes out before the owner has checked it."}</span>${wait?`<div class="two"><button class="go" data-yes>Approve it</button>${job.again==null?'<button class="alt" data-back>Ask for changes</button>':""}</div>`:""}</li>
+  <li class="${job.ok?"ok":""}" style="--c:#34A853"><i>${job.ok?"✓":n+2}</i><div><b>${job.ok?"Scheduled":"Ready to post"}</b></div></li></ol>`:"")+
+  (job?.fromMeet&&job.ok?'<div class="two"><button class="go" data-new>Hold another meeting</button><button class="alt" data-clear>Give a brief</button></div>':"")}
+let tm=0;
+function step(){clearTimeout(tm);tm=setTimeout(()=>{if(!job)return;const a=job.plan[job.i][0];job.i++;flyToken(a,job.i<job.plan.length?job.plan[job.i][0]:"dims");lastSec=-1;if(tab==="work"){show();if(job.i>=job.plan.length){setTimeout(down,60);setTimeout(()=>{if(tab==="work"&&job&&!job.ok)look("dims")},500)}}if(job.i<job.plan.length)step()},3400)}
+function start(j){$("#who").innerHTML="";job={...j,i:0,ok:false,again:null};lastSec=-1;kick();show();look(AGENTS[job.plan[0][0]].div);step()}
+
+/* ---- brains: a shared rulebook, a division's knowledge, and what only this colleague carries ---- */
+let who="kirana";
+const DIVN={klien:"Client Lab",studio:"Creator Room",hustle:"Hustle Story",pimpinan:"Owner"},
+KNOW={klien:"The agency rules, the client’s profile and the client’s strategy.",studio:"The agency rules, the DCL brand book and the library of past content.",hustle:"The Hustle Story handbook: voice, story beats, drawing style and past episodes.",pimpinan:"Every client, every brand and the taste to say no."},
+GIVES={nara:"Galih, who studies the market.",galih:"Saka, who sets the strategy.",saka:"Kirana and Rangga, who write and design.",kirana:"Rangga, who plans the visuals.",rangga:"Juno, who books the slot.",juno:"The owner’s desk, for the final check.",wulan:"The owner’s desk, before the client reads it.",bayu:"Kinan or Tara, for a script or slides.",kinan:"Sekar, who writes the caption.",tara:"Sekar, who writes the caption.",sekar:"The owner’s desk, for the final check.",arga:"Laras, who turns facts into beats.",laras:"Dito and Mira, for pictures and caption.",dito:"The owner’s desk, for the final check.",mira:"The owner’s desk, for the final check.",bima:"Mira, who writes the caption.",dims:"The world, once it is good enough."},
+/* the same brief for everyone, so the difference is the brain */
+RAIN={nara:"Which shop is this for, and who walks past when it rains?",galih:"Competitors go quiet on rainy days. I’d mark that as a guess.",saka:"Rain is the reason to stay longer. That is the angle.",kirana:"“You were going to leave. Then it started to rain.”",rangga:"One wet window, one warm lamp, one cup in focus.",juno:"Keep it ready, and post it on the first wet afternoon.",wulan:"Send me last month’s numbers, then I’ll compare.",bayu:"We have no rain story in the library yet. Take it.",kinan:"Start with the sound of rain, three seconds, no words.",tara:"Cover: “What do you do when it rains at five?”",sekar:"First line: “Nobody planned to stay this long.”",arga:"Who built a business on a rainy day? I’ll look for sources.",laras:"He loses his stall in the rain. That is beat four.",dito:"Rain in the back, his face in front, the camera moves in.",mira:"I’d ask viewers about the worst day they ever opened shop.",bima:"A viewer asked for a laundry. It rains, so it makes sense.",dims:"Good idea. Show me the version without the umbrella."};
+const FOLDS="M0,-10 V9 M-14,-2 q5,-1 6,3 M-6,-10 q-1,5 3,6 M-11,8 q1,-4 5,-3 M14,-2 q-5,-1 -6,3 M6,-10 q1,5 -3,6 M11,8 q-1,-4 -5,-3",
+SHAPE="M0,9 C-4,13 -10,12 -11,8 C-17,8 -18,1 -14,-2 C-16,-8 -10,-12 -6,-10 C-4,-14 0,-13 0,-10 C0,-13 4,-14 6,-10 C10,-12 16,-8 14,-2 C18,1 17,8 11,8 C10,12 4,13 0,9z",
+LOBES=[[-10,-6],[-13,3],[-5,6],[-3,-7],[4,-7],[11,-6],[13,3],[5,6]];
+/* the lobes light up in an order of their own for every colleague */
+function brain(id){const n=Object.keys(AGENTS).indexOf(id),step=[1,3,5,7][n%4];
+  return`<radialGradient id="bg"><stop stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><clipPath id="bc"><path d="${SHAPE}"/></clipPath><g class="brain"><path d="${SHAPE}" fill="${col(id)}"/><g clip-path="url(#bc)">${LOBES.map(([x,y],i)=>`<circle class="lobe" cx="${x}" cy="${y}" r="7.5" style="animation-delay:${-((i*step+n)%8)*.4}s"/>`).join("")}</g><path class="fold" d="${FOLDS}"/><path class="fold spark" d="${FOLDS}" pathLength="100"/><path class="fold" d="${SHAPE}"/></g>`}
+const mini=id=>`<svg class="mini" viewBox="-19 -15 38 28" aria-hidden="true"><path d="${SHAPE}" fill="${col(id)}"/><path d="${FOLDS}" fill="none"/></svg>`;
+function think(id){who=id;const A=AGENTS[id],d={klien:"#1D5FD0",studio:"#B3245D",hustle:"#6C4A86",pimpinan:"#7A5600"}[A.div],bg={klien:"#BBD3FF",studio:"#FFC2DA",hustle:"#D9C8EE",pimpinan:"#FFDD7A"}[A.div],el=$("#mind");
+  el.style.setProperty("--bg",bg);el.style.setProperty("--d",d);
+  /* signals run from the brain to the four cards */
+  const lines=[[16,17],[84,17],[16,83],[84,83]].map(([x,y])=>`<path d="M50,44 Q${x<50?30:70},${y<50?22:62} ${x},${y}" vector-effect="non-scaling-stroke"/>`).join("");
+  el.innerHTML=`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg><svg class="big" viewBox="-30 -21 60 48">${brain(id)}</svg>`+
+  [["Job",A.desc],["Own rule",RULE[id]],["Knows",KNOW[A.div]],["Hands over to",GIVES[id]]].map(([t,x])=>`<div class="card"><b>${t}</b>${x}</div>`).join("")+`<p class="nm" style="color:#1e2235">${A.name}<small>${A.role}</small></p>`;show()}
+function mindView(){const A=AGENTS[who];return`<h2>Every agent has its own brain</h2><p>Same office, different rules and knowledge. Pick one, and give them all the same brief.</p>
+  <div class="qa" aria-live="polite"><p>“Make a post about rain.”</p><b>${RAIN[who]}</b></div>
+  <div class="inp"><p><b>Job</b> ${A.desc}</p><p><b>Own rule</b> ${RULE[who]}</p><p><b>Knows</b> ${KNOW[A.div]}</p><p><b>Hands over to</b> ${GIVES[who]}</p></div>`+
+  Object.keys(DIVN).map(v=>`<p class="dv">${DIVN[v]}</p><div class="team">${Object.keys(AGENTS).filter(id=>AGENTS[id].div===v).map(id=>`<button data-id="${id}" aria-pressed="${id===who}" style="--c:${col(id)}">${mini(id)}${AGENTS[id].name}</button>`).join("")}</div>`).join("")}
+
+$("#view").onclick=$("#call").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.m)begin(+d.m);else if(d.a)answer(+d.a);else if("skip"in d)skip();else if("call"in d){callOn();show()}else if("room"in d){callOff();placeSay();show()}
+  else if("voice"in d){voice=!voice;if(!voice)synth.cancel();else{synth.getVoices();synth.speak(new SpeechSynthesisUtterance(""))}b.textContent=voice?"Voices off":"Voices on";b.setAttribute("aria-pressed",voice)}
+  else if("new"in d){job=null;clearTimeout(tm);if(tab!=="meet")openTab("meet");else{leave();show();look("semua")}}
+  else if("send"in d){const j={t:meet.M.job,plan:tasks(meet),fromMeet:true};openTab("work");start(j)}
+  else if(d.b)start(BRIEFS[+d.b]);else if("clear"in d){job=null;show()}
+  else if("yes"in d){job.ok=true;lastSec=-1;kick();look("semua");flyToken("dims",job.plan.at(-1)[0]);show()}
+  else if("back"in d){job.again=job.plan.length>2?1:0;job.i=job.again;look("semua");flyToken("dims",job.plan[job.i][0]);lastSec=-1;kick();show();step()}
+  else if(d.id){think(d.id);$(".panel").scrollTo({top:0,behavior:reduce?"auto":"smooth"})}};
 /* ---- loop ---- */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let lastSec=-1,st={},lastBob=0,seen=true;
-try{new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe($(".scene"))}catch(e){}
-/* People only move while a cursor (or a finger) is on the office. Redrawing this one big picture is the expensive part. */
-let awake=0,bobs=null,lastTok=0,lastMin=-1;
-let nap=0;const kick=()=>{if(nap){clearTimeout(nap);nap=0;requestAnimationFrame(frame)}};
-const up=ms=>{awake=performance.now()+ms;kick()};
-for(const n of["pointermove","pointerdown","wheel"])addEventListener(n,()=>up(6000),{passive:true});
-document.documentElement.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")awake=0});
-addEventListener("message",e=>{if(e.data==="sleep")awake=0;else if(e.data==="wake")up(6000)});
-/* ticks every frame only while something moves; otherwise twice a second is enough */
-function frame(now){if(seen&&(now<awake||tokens.length||vbAnim))requestAnimationFrame(frame);else nap=setTimeout(()=>{nap=0;requestAnimationFrame(frame)},500);if(!seen)return;
+try{new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen){kick();if(later){const f=later;later=null;f()}}rest()}).observe($(".scene"))}catch(e){}
+/* The office is a still picture until someone presses it: no loop, no timers, no CSS animation. A press wakes it for a few seconds; a meeting or a job keeps it going until it waits for an answer. */
+let awake=0,bobs=null,lastTok=0,lastMin=-1,raf=0,restT=0,ready=false;
+const kick=()=>{if(ready)raf||=requestAnimationFrame(frame)};
+const busy=()=>(meet&&!meet.ask&&!meet.end)||(job&&job.i<job.plan.length);
+const still=on=>document.body.classList.toggle("still",on);
+function rest(){clearTimeout(restT);if(!seen){awake=0;return still(true)}still(false);if(calling)tick();restT=setTimeout(()=>busy()?rest():still(true),10000)}
+for(const n of["pointerdown","keydown"])addEventListener(n,()=>{awake=performance.now()+6000;kick();rest()},{passive:true});
+addEventListener("message",e=>{if(e.data==="sleep")awake=0});
+function frame(now){raf=0;if(!seen)return;/* a call or a brain covers the drawing, so nobody needs to move behind it */if(calling||tab==="mind")awake=0;const on=now<awake||tokens.length||movers.length||vbAnim;if(on)kick();
   const s=now/1000|0;if(s!==lastSec){lastSec=s;st=drawLabels();paint(st);const d=new Date(Date.now()+7*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();if(m!==lastMin){lastMin=m;$("#hHand")?.setAttribute("transform",`rotate(${h%12*30+m/2})`);$("#mHand")?.setAttribute("transform",`rotate(${m*6})`)}}
   if(!titikSet){titikSet=true;stepTitik(0)}
   if(!reduce&&!gesture&&!vbAnim&&now<awake&&now-lastBob>66){lastBob=now;
     bobs||=[...document.querySelectorAll("g.bob")].map(el=>{const m=/\(([-\d.]+) ([-\d.]+)/.exec(el.getAttribute("transform"));return{el,x:m[1],y:+m[2]}});
     for(const o of bobs)if(st[o.el.dataset.id]?.tone==="work")o.el.setAttribute("transform",`translate(${o.x} ${(o.y+Math.sin(now/140+o.x*.1)*2.2).toFixed(1)})`);
     stepTitik(now)}
-  if(now-lastTok>32){lastTok=now;stepTokens(now)}stepVB(now)}
+  if(!on||now-lastTok>32){lastTok=now;stepTokens(now)}stepMovers(now);stepVB(now)}
 let titikSet=false;
-(document.fonts?.ready||Promise.resolve()).then(()=>{buildScene();sky();show();requestAnimationFrame(frame);setTimeout(()=>{if(!job)run(0)},1500)});
+(document.fonts?.ready||Promise.resolve()).then(()=>{buildScene();sky();show();ready=true;kick()});
 $("#sky").onclick=()=>{night=!night;sky()};
 </script></body></html>
