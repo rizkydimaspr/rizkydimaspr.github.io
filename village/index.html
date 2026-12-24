@@ -166,7 +166,7 @@ const CX2=135;K3.CX2=CX2;const RECTS=[];const occ=(x,z,w,d)=>RECTS.push([x-w/2,x
 (function(){
 const T=THREE;const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;cv.id='k3cv';cv.style.cssText='position:absolute;left:0;top:0;width:1080px;height:1920px';
 document.getElementById('st').insertBefore(cv,document.getElementById('v'));
-const R=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});R.setPixelRatio(1);R.setSize(1080,1920,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
 const S=new T.Scene();const CAM=new T.PerspectiveCamera(42,1080/1920,.1,600);K3.R=R;K3.S=S;K3.CAM=CAM;K3.cv=cv;
 const gm=new T.DataTexture(new Uint8Array([120,120,120,255,190,190,190,255,255,255,255,255]),3,1);gm.minFilter=gm.magFilter=T.NearestFilter;gm.needsUpdate=true;
 const MC={};const mat=(c,e)=>{const k=c+(e||'');if(!MC[k])MC[k]=new T.MeshToonMaterial({color:c,gradientMap:gm,emissive:e||'#000000'});return MC[k]};K3.mat=mat;
@@ -731,8 +731,8 @@ K3.cam=(p,l,fov=42)=>{CAM.position.set(p[0],p[1],p[2]);CAM.lookAt(l[0],l[1],l[2]
 K3.camLerp=(p0,l0,p1,l1,k,fov=42)=>{const e=k;K3.cam([p0[0]+(p1[0]-p0[0])*e,p0[1]+(p1[1]-p0[1])*e,p0[2]+(p1[2]-p0[2])*e],[l0[0]+(l1[0]-l0[0])*e,l0[1]+(l1[1]-l0[1])*e,l0[2]+(l1[2]-l0[2])*e],fov)};
 K3.refont=()=>{K3.texs.forEach(t=>{t._g.clearRect(0,0,t._c.width,t._c.height);t._draw(t._g,t._c.width,t._c.height);t.needsUpdate=true})};
 K3.reset=()=>{K3.kios.forEach(k=>{k.set(1)});K3.titik.forEach((o,i)=>{o.mk.visible=true;o.glow.material.opacity=0;o.mk.position.y=0;o.sp.scale.set(2.3,2.7,1)});K3.goods.visible=true;K3.bus.position.set(-200,0,50);Object.keys(K3.usaha).forEach(n=>K3.isiUsaha(+n,1));K3.titik2.forEach(o=>{o.mk.visible=true;o.glow.material.opacity=0;o.mk.position.y=0;o.sp.scale.set(2.3,2.7,1)});Object.keys(K3.usaha2).forEach(n=>K3.isiUsaha2(+n,1))};
-K3.draw=(t)=>{K3.lamps.forEach((l,i)=>{const f=K3.lampFlick&&K3.lampFlick(t,i);const on=K3.lampOn*(f===undefined?1:f);l.pl.intensity=on*14;l.b.material.color.set(on>.3?'#FFF3D0':'#8A8A80');l.halo.material.opacity=on});
- K3.titik.forEach((o,i)=>{o.sp.position.y=4.6+.15*Math.sin(t*2.2+i)});K3.titik2.forEach((o,i)=>{o.sp.position.y=4.6+.15*Math.sin(t*2.2+i+.5)});(K3.shopLights||[]).forEach(l=>l.intensity=K3.lampOn*22);R.render(S,CAM)};
+K3.draw=(t)=>{const on=K3.lampOn,lit=on>.01;K3.lamps.forEach(l=>{l.pl.intensity=on*14;l.pl.visible=lit;l.b.material.color.set(on>.3?'#FFF3D0':'#8A8A80');l.halo.material.opacity=on;l.halo.visible=lit});K3.titik.concat(K3.titik2).forEach(o=>o.glow.visible=o.glow.material.opacity>.01);
+ K3.titik.forEach((o,i)=>{o.sp.position.y=4.6+.15*Math.sin(t*2.2+i)});K3.titik2.forEach((o,i)=>{o.sp.position.y=4.6+.15*Math.sin(t*2.2+i+.5)});(K3.shopLights||[]).forEach(l=>{l.intensity=K3.lampOn*22;l.visible=lit});R.render(S,CAM)};
 })();
 
 ;['lapangan','bulutangkis'].forEach(k=>{const o=K3[k];if(o&&o.ep>14&&o.g)o.g.visible=false});
@@ -767,6 +767,24 @@ const INFO={
  109:{desc:"Fresh vegetables from the villagers' own gardens.",col:'#3DB163'}};
 const LIST=[...K3.TERISI].sort((a,b)=>a.ep-b.ep);
 const byT={};LIST.forEach(u=>byT[uid(u)]=u);
+
+// ---------- baking: everything that never moves is melted into a few big meshes (thousands of draw calls become a few dozen) ----------
+const TH=THREE,FLAT=[0,1].map(()=>new TH.MeshToonMaterial({vertexColors:true,gradientMap:K3.mat('#ffffff').gradientMap}));
+const plain=m=>m.isMeshToonMaterial&&!m.map&&!m.transparent&&!m.vertexColors&&m.emissive.getHex()===0;
+function bake(root,stop){root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert(),bins=new Map(),gone=[],mx=new TH.Matrix4(),nm=new TH.Matrix3(),v=new TH.Vector3();
+ (function walk(o){for(const c of o.children){if(!c.visible||stop(c))continue;if(c.isMesh){gone.push(c);
+   const g=c.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,ix=g.index,ms=Array.isArray(c.material)?c.material:[c.material],gr=Array.isArray(c.material)?g.groups:[{start:0,count:ix?ix.count:P.count,materialIndex:0}];mx.multiplyMatrices(inv,c.matrixWorld);nm.getNormalMatrix(mx);const flip=mx.determinant()<0;
+   for(const q of gr){const m=ms[q.materialIndex];if(!m)continue;const f=plain(m),key=f?'flat'+(c.castShadow?1:0):m.map||m.isMeshToonMaterial?m.uuid+(c.castShadow?1:0):['b',m.color.getHex(),m.opacity,m.side,m.transparent,m.blending,m.depthWrite].join();
+    let b=bins.get(key);if(!b)bins.set(key,b={m:f?FLAT[c.castShadow?1:0]:m,cast:c.castShadow,f,p:[],n:[],u:[],c:[],i:[]});const seen=new Map();
+    for(let k=0;k<q.count;k+=3)for(const j of flip?[0,2,1]:[0,1,2]){const a=ix?ix.getX(q.start+k+j):q.start+k+j;let w=seen.get(a);if(w===undefined){w=b.p.length/3;seen.set(a,w);v.fromBufferAttribute(P,a).applyMatrix4(mx);b.p.push(v.x,v.y,v.z);v.fromBufferAttribute(N,a).applyMatrix3(nm).normalize();b.n.push(v.x,v.y,v.z);if(!f)b.u.push(U?U.getX(a):0,U?U.getY(a):0);else b.c.push(m.color.r,m.color.g,m.color.b)}b.i.push(w)}}}
+  walk(c)}})(root);
+ gone.forEach(m=>{while(m.children.length)m.parent.attach?m.parent.add(m.children[0]):0;m.removeFromParent()});
+ for(const b of bins.values()){const g=new TH.BufferGeometry(),F=(a,n)=>new TH.BufferAttribute(new Float32Array(a),n);g.setAttribute('position',F(b.p,3));g.setAttribute('normal',F(b.n,3));if(b.f)g.setAttribute('color',F(b.c,3));else g.setAttribute('uv',F(b.u,2));g.setIndex(b.p.length>196605?new TH.BufferAttribute(new Uint32Array(b.i),1):new TH.BufferAttribute(new Uint16Array(b.i),1));
+  const m=new TH.Mesh(g,b.m);m.castShadow=b.cast;m.receiveShadow=!b.m.isMeshBasicMaterial;root.add(m)}
+ return gone.length}
+// people: one mesh per moving part, plus a soft round shadow, because the big shadow map is only drawn when the light changes
+const blobM=new TH.MeshBasicMaterial({color:'#000000',transparent:true,opacity:.24,depthWrite:false}),blobG=new TH.CircleGeometry(.42,16).rotateX(-Math.PI/2);
+{const make=K3.char;K3.char=o=>{const c=make(o),P=c.userData;K3.face(c,{smile:.7});const parts=[P.lL,P.lR,P.aL,P.aR];c.traverse(m=>{m.castShadow=false});const s=c.scale.x;c.scale.setScalar(1);parts.forEach(p=>bake(p,()=>false));bake(c,n=>parts.includes(n));c.scale.setScalar(s);const b=new TH.Mesh(blobG,blobM);b.position.y=.13;c.add(b);return c}}
 
 // ---------- kanvas penuh layar ----------
 const R=K3.R,S=K3.S,CAM=K3.CAM,cv=K3.cv;
@@ -1028,7 +1046,7 @@ function netPush(force){if(!NET||!NET.me||!pc)return;const now=performance.now()
 
 // ---------- loop ----------
 // The village only moves while the cursor (or a finger) is on it. Asleep it keeps its last picture and costs nothing.
-let last=performance.now(),clock=0,awake=false,looping=false,warm=8;
+let shNk=-1,last=performance.now(),clock=0,awake=false,looping=false,warm=8;
 const kick=()=>{if(looping)return;looping=true;last=performance.now();requestAnimationFrame(frame)};
 const wake=()=>{awake=true;kick()},sleep=()=>{awake=false};
 {const h=document.documentElement;h.addEventListener('mouseenter',wake);h.addEventListener('mousemove',wake);h.addEventListener('mouseleave',sleep);addEventListener('pointerdown',wake);addEventListener('keydown',wake);
@@ -1039,7 +1057,7 @@ function frame(now){if(!awake&&warm<=0){looping=false;return}if(warm>0)warm--;
  if(awake&&Q>1&&now-last>30&&++slow>40){Q=1;fit()}
  const dt=Math.min(.05,(now-last)/1000);clock+=Math.min(.1,Math.max(0,now-last)/1000);const t=clock;last=now;
  // transisi siang-malam
- const tgt=night;nk+= (tgt-nk)*Math.min(1,dt*(RM?60:1.6));if(Math.abs(tgt-nk)<.002)nk=tgt;K3.light('cerah','malam',nk);
+ const tgt=night;nk+= (tgt-nk)*Math.min(1,dt*(RM?60:1.6));if(Math.abs(tgt-nk)<.002)nk=tgt;K3.light('cerah','malam',nk);if(Math.abs(nk-shNk)>.04||(nk===tgt&&shNk!==nk)){shNk=nk;R.shadowMap.needsUpdate=true}
  // warga berjalan bolak-balik
  people.forEach(p=>{const L=p.L,q=((t*p.sp/L)+p.ph)%2,fw=q<1,k=fw?q:2-q;const [a,b]=p.pts;const x=lerp(a[0],b[0],k),z=lerp(a[1],b[1],k);
   p.c.position.set(x,0,z);p.c.rotation.y=fw?Math.atan2(b[0]-a[0],b[1]-a[1]):Math.atan2(a[0]-b[0],a[1]-b[1]);K3.walk(p.c,t*7+p.ph*9,.45);
@@ -1054,7 +1072,10 @@ function frame(now){if(!awake&&warm<=0){looping=false;return}if(warm>0)warm--;
  stepMe(t,dt);stepOthers(t,dt);netPush(false);if(TURN&&!G&&!RM)V.yaw+=dt*.05;
  if(SEEN){applyCam();K3.draw(t)}
  requestAnimationFrame(frame)}
-document.fonts.load('800 40px PJS').then(()=>K3.refont()).catch(()=>{}).finally(()=>{applyCam();kick();
+document.fonts.load('800 40px PJS').then(()=>K3.refont()).catch(()=>{}).finally(()=>{K3.lamps.forEach(l=>{l.b.material=K3.lamps[0].b.material});
+ {const still=new Set([ring,K3.bus,...K3.titik.concat(K3.titik2).map(o=>o.glow)]);bake(K3.bus,()=>false);bake(S,n=>still.has(n)||!!n.userData.lL);
+  (function prune(o){[...o.children].forEach(prune);if(o!==S&&o.type==='Group'&&!o.children.length)o.removeFromParent()})(S)}
+ R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;applyCam();kick();
  setTimeout(()=>$('load').classList.add('done'),250);start()});
 })();
 </script>

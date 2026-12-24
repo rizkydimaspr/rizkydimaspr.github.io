@@ -55,7 +55,7 @@ const now0=performance.now();
 function agentStatus(id){
   if(id==="dims")return job&&job.i>=job.plan.length&&!job.ok?{txt:"Your call",tone:"cek"}:{txt:"Deciding",tone:"routine"};
   if(job&&!job.ok){const k=job.plan.findIndex(p=>p[0]===id);if(k===job.i)return{txt:job.plan[k][1],tone:"work"};if(k>job.i)return{txt:"Next up",tone:"queue"};if(k>=0)return{txt:"Done",tone:"queue"}}
-  const n=Object.keys(AGENTS).indexOf(id);return{txt:AGENTS[id].verbs[Math.floor((performance.now()-now0)/9000+n*.37)%2],tone:"routine"}}
+  const n=Object.keys(AGENTS).indexOf(id);return{txt:AGENTS[id].verbs[Math.floor(Math.floor((performance.now()-now0)/6000)*.6+n*.37)%2],tone:"routine"}}
 const K = {ink:"#1E2235", white:"#FFFFFF", floor:"#EEF1F7", wall:"#F8F9FD", wall2:"#E6EAF4", blue:"#4285F4", red:"#EA4335", yellow:"#FBBC05", green:"#34A853",
   purple:"#8E6CF1", teal:"#1FB5A8", pink:"#FF6FA5", orange:"#FF8A3D", sky:"#BFE3FF", wood:"#E9C690", woodD:"#C99A62", leaf:"#3DBE6B", leaf2:"#23934B",
   gray:"#C9D0DD", dark:"#23263A", coral:"#F2552F", cream:"#FFF6E5"};
@@ -398,7 +398,7 @@ function setVB(v){ vb = v; const svg = $("#office"); svg.setAttribute("viewBox",
 function clampVB([x,y,w]){ const ar = vbAR(); w = Math.min(vbMaxW(), Math.max(300, w)); const h = w / ar;
   x = Math.min(VB_FULL[2]-w, Math.max(0, x)); y = h >= VB_FULL[3] ? (VB_FULL[3]-h)/2 : Math.min(VB_FULL[3]-h, Math.max(0, y)); return [x,y,w,h]; }
 function zoomAt(f, cx, cy){ const [x,y,w] = vb; const nw = Math.min(vbMaxW(), Math.max(300, w*f)); const r = nw / w; setVB(clampVB([cx - (cx-x)*r, cy - (cy-y)*r, nw])); }
-function animateTo(t){ commitVB(); vbAnim = {from:[...vb], to:clampVB(t), t0:performance.now()}; if(reduce){ setVB(vbAnim.to); vbAnim = null; } }
+function animateTo(t){ commitVB(); vbAnim = {from:[...vb], to:clampVB(t), t0:performance.now()}; kick(); if(reduce){ setVB(vbAnim.to); vbAnim = null; } }
 function zoneVB(x0,y0,x1,y1){ const c = [[x0,y0,0],[x1,y0,0],[x1,y1,0],[x0,y1,0],[x0,y0,3.4],[x1,y0,3.4],[x0,y1,3.4]].map(p => P(...p));
   const xs = c.map(p=>p[0]), ys = c.map(p=>p[1]); let minx = Math.min(...xs)-40, maxx = Math.max(...xs)+40, miny = Math.min(...ys)-60, maxy = Math.max(...ys)+30;
   let w = maxx-minx, h = maxy-miny; const ar = vbAR(); if(w/h < ar){ const nw = h*ar; minx -= (nw-w)/2; w = nw; } return [minx, miny, w]; }
@@ -551,7 +551,7 @@ function stepTitik(now){
 
 /* tokens flying desk -> desk */
 const tokens = [];
-function flyToken(a, b){ tokens.push({a, b, t0: performance.now(), dur: 1200}); }
+function flyToken(a, b){ tokens.push({a, b, t0: performance.now(), dur: 1200}); kick(); }
 function stepTokens(now){
   const G = $("#tokens"); if(!G) return;
   if(!tokens.length){ if(G.firstChild) G.textContent = ""; return; }
@@ -569,7 +569,8 @@ function stepTokens(now){
 }
 /* ---- wall boards and sky ---- */
 const NOTES=["Rain day","First sale","Open late","Ask them","Day one","Behind it","Two words","Why here"];
-function paint(st){
+let paintKey="";
+function paint(st){const key=JSON.stringify([st,!!job&&job.i>=job.plan.length&&!job.ok]);if(key===paintKey)return;paintKey=key;
   document.querySelectorAll(".glow,.glow2").forEach(el=>{const s=st[el.dataset.id];el.setAttribute("fill",s&&s.tone==="work"?DIVCOL[AGENTS[el.dataset.id].div]:"#6E7CB8")});
   const wait=job&&job.i>=job.plan.length&&!job.ok?1:0,[dx,dy]=DIMS_DESK;let s="";for(let i=0;i<2+wait*2;i++)s+=box(dx+.75,dy+.35,DH+i*.07,.6,.5,.07,["#fff",K.blue,K.yellow,"#fff"][i]);$("#dimsStack").innerHTML=s;
   $("#notes").innerHTML=NOTES.map((t,i)=>{const x=8+i%4*42,y=16+(i/4|0)*26;return`<rect x="${x}" y="${y}" width="37" height="22" rx="2" fill="${[K.yellow,K.pink,K.sky,"#C8F0D2",K.orange,"#E2D8FF"][i%6]}" stroke="${K.ink}"/><text x="${x+3}" y="${y+13}" font-family="Outfit" font-weight="600" font-size="6" fill="${K.ink}">${t}</text>`}).join("");
@@ -589,12 +590,24 @@ $("#briefs").onclick=e=>{const b=e.target.closest("[data-b]");if(b)run(+b.datase
 $("#end").onclick=e=>{if(e.target.id!=="yes")return;job.ok=true;lastSec=-1;flyToken("dims",job.plan.at(-1)[0]);show()};
 /* ---- loop ---- */
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;let lastSec=-1,st={},lastBob=0,seen=true;
-try{new IntersectionObserver(e=>{seen=e[0].isIntersecting}).observe($(".scene"))}catch(e){}
-function frame(now){requestAnimationFrame(frame);if(!seen)return;
-  const s=now/1000|0;if(s!==lastSec){lastSec=s;st=drawLabels();paint(st);const d=new Date(Date.now()+7*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();$("#hHand")?.setAttribute("transform",`rotate(${h%12*30+m/2})`);$("#mHand")?.setAttribute("transform",`rotate(${m*6})`)}
-  if(!reduce&&!gesture&&now-lastBob>40){lastBob=now;document.querySelectorAll("g.bob").forEach(el=>{const w=st[el.dataset.id]?.tone==="work",b=el.dataset.base||(el.dataset.base=el.getAttribute("transform")),m=/\(([-\d.]+) ([-\d.]+)/.exec(b);el.setAttribute("transform",`translate(${m[1]} ${(+m[2]+Math.sin(now/(w?140:900)+m[1]*.1)*(w?2.2:.7)).toFixed(1)})`)});stepTitik(now)}
-  else if(reduce&&!$("#titikBody").getAttribute("transform"))stepTitik(0);
-  stepTokens(now);stepVB(now)}
+try{new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)kick()}).observe($(".scene"))}catch(e){}
+/* People only move while a cursor (or a finger) is on the office. Redrawing this one big picture is the expensive part. */
+let awake=0,bobs=null,lastTok=0,lastMin=-1;
+let nap=0;const kick=()=>{if(nap){clearTimeout(nap);nap=0;requestAnimationFrame(frame)}};
+const up=ms=>{awake=performance.now()+ms;kick()};
+for(const n of["pointermove","pointerdown","wheel"])addEventListener(n,()=>up(6000),{passive:true});
+document.documentElement.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")awake=0});
+addEventListener("message",e=>{if(e.data==="sleep")awake=0;else if(e.data==="wake")up(6000)});
+/* ticks every frame only while something moves; otherwise twice a second is enough */
+function frame(now){if(seen&&(now<awake||tokens.length||vbAnim))requestAnimationFrame(frame);else nap=setTimeout(()=>{nap=0;requestAnimationFrame(frame)},500);if(!seen)return;
+  const s=now/1000|0;if(s!==lastSec){lastSec=s;st=drawLabels();paint(st);const d=new Date(Date.now()+7*36e5),h=d.getUTCHours(),m=d.getUTCMinutes();if(m!==lastMin){lastMin=m;$("#hHand")?.setAttribute("transform",`rotate(${h%12*30+m/2})`);$("#mHand")?.setAttribute("transform",`rotate(${m*6})`)}}
+  if(!titikSet){titikSet=true;stepTitik(0)}
+  if(!reduce&&!gesture&&!vbAnim&&now<awake&&now-lastBob>66){lastBob=now;
+    bobs||=[...document.querySelectorAll("g.bob")].map(el=>{const m=/\(([-\d.]+) ([-\d.]+)/.exec(el.getAttribute("transform"));return{el,x:m[1],y:+m[2]}});
+    for(const o of bobs)if(st[o.el.dataset.id]?.tone==="work")o.el.setAttribute("transform",`translate(${o.x} ${(o.y+Math.sin(now/140+o.x*.1)*2.2).toFixed(1)})`);
+    stepTitik(now)}
+  if(now-lastTok>32){lastTok=now;stepTokens(now)}stepVB(now)}
+let titikSet=false;
 (document.fonts?.ready||Promise.resolve()).then(()=>{buildScene();sky();show();requestAnimationFrame(frame);setTimeout(()=>{if(!job)run(0)},1500)});
 $("#sky").onclick=()=>{night=!night;sky()};
 </script></body></html>
