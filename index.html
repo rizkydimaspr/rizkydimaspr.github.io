@@ -12,13 +12,13 @@
 @font-face{font-family:Familjen;src:url(fonts/familjen.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--ink:#000;--up:#1b1b1b;--line:#3b3b3b;--soft:#cfcfcf;--orange:#ff5c1c;--gut:max(4vw,16px);--nav:84px}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:0}
 body{margin:0;background:var(--ink);color:#fff;font:17px/1.5 Familjen,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Anybody,"Arial Black",sans-serif;font-weight:850;line-height:1.03;letter-spacing:-.015em;text-wrap:balance}
 h2{font-size:clamp(34px,5.4vw,80px);font-stretch:110%}
 h3{font-size:clamp(22px,2.4vw,34px);margin:clamp(44px,5vw,76px) 0 8px}
 img,video{display:block;max-width:100%}a{color:inherit}
-section{padding:clamp(64px,8vw,130px) 0 0}.in{max-width:1480px;margin:0 auto;padding:0 var(--gut)}
+section{padding:clamp(96px,8vw,130px) 0 0}.in{max-width:1480px;margin:0 auto;padding:0 var(--gut)}
 .head{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px 5vw;align-items:end;margin-bottom:clamp(24px,3vw,44px)}
 .head>div{max-width:44ch;color:var(--soft)}.head>div p+p{margin-top:10px}.sub{color:var(--soft);max-width:62ch;margin-bottom:20px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:700 17px Familjen,Arial,sans-serif;text-decoration:none;background:#fff;color:var(--ink);border:0;cursor:pointer}
@@ -330,6 +330,10 @@ mb.onclick=()=>menu(!nav.classList.contains('open'));nav.querySelectorAll('a').f
 /* the fence walks past while you scroll, until you take hold of it */
 const fe=$('#fence');let held=still;for(const x of['pointerdown','wheel','keydown','touchstart'])fe.addEventListener(x,e=>{if(x!=='wheel'||Math.abs(e.deltaX)>Math.abs(e.deltaY))held=true},{passive:true});
 const walk=()=>{mark();if(held)return;const r=fe.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);if(p>0&&p<1)fe.scrollLeft=p*(fe.scrollWidth-fe.clientWidth)*.55};
+/* the menu has no bar, so writing dissolves just before it reaches the menu. Pictures and films pass behind it untouched */
+const ink=[...$$('#top>div,.who2>*,.cats li,.in>h2,.head,.note,.in>.links,.in>.vt,.cap,.say,.figs>div,.me h2,.me .who,.soc,footer')];let inkQ=false;
+const melt=()=>{inkQ=false;const y=parseFloat(getComputedStyle(nav).height)-16;ink.map(e=>[e,e.getBoundingClientRect()]).forEach(([e,b])=>{const a=y-b.top,m=a>-34&&b.bottom>0?`linear-gradient(transparent ${a.toFixed()}px,#000 ${(a+34).toFixed()}px)`:'';if(e._m!==m){e._m=m;e.style.webkitMaskImage=e.style.maskImage=m}})};
+const meltQ=()=>{if(!inkQ){inkQ=true;requestAnimationFrame(melt)}};addEventListener('scroll',meltQ,{passive:true});addEventListener('resize',meltQ);melt();
 addEventListener('scroll',walk,{passive:true});walk();
 if(still)$('#top video').pause();
 }
