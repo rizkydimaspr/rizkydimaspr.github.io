@@ -43,8 +43,12 @@ section{padding:clamp(96px,8vw,130px) 0 0}.in{max-width:1480px;margin:0 auto;pad
 /* the studio lamp is dimmed towards the top, over a long distance, so the words stay readable */
 #top::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:46%;pointer-events:none;background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.68) 18%,rgba(0,0,0,.42) 42%,rgba(0,0,0,.16) 72%,transparent)}
 #top>div{position:relative;z-index:1;padding:0 var(--gut)}
-#top h1{font-size:5.2vw;font-weight:900;font-stretch:82%;line-height:1.04}#top h1 br{display:none}#top h1 span{display:block;white-space:nowrap}
-#top .btn{margin-top:clamp(22px,2.6vw,40px);min-height:60px;padding:0 34px;font-size:20px}
+#top h1{font-size:4.1vw;font-weight:900;font-stretch:82%;line-height:1.04}#top h1 br{display:none}#top h1 span{display:block;white-space:nowrap}
+#top .btn{margin-top:clamp(22px,2.6vw,40px);min-height:52px;padding:0 28px;font-size:18px}
+/* the name: letters roll from white to orange */
+#top h1 .n{display:inline;color:var(--orange)}.n i{display:inline-block;overflow:hidden;height:1.2em;line-height:1.2;margin:-.08em 0;position:relative;top:.015em;vertical-align:bottom;font-style:normal}.n b{display:block;font-weight:inherit;color:#fff;animation:nameroll .6s cubic-bezier(.6,0,.1,1) calc(.8s + var(--k)*38ms) both}.n b+b{color:var(--orange)}
+@keyframes nameroll{to{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.n b{animation-duration:1ms;animation-delay:0s}}
 /* the words greet, then leave the film alone; they fade back in while the cursor is in the middle */
 #top>div,#top .tiny,#top::after{opacity:0;transition:opacity 1s ease}#top>div{pointer-events:none}
 #top.hi>div,#top.hi .tiny,#top.hi::after,#top:focus-within>div,#top:focus-within::after{opacity:1}#top.hi>div,#top:focus-within>div{pointer-events:auto}
@@ -155,7 +159,7 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
 .words a{padding:6px 0;pointer-events:auto;filter:none;margin:0;transform:translateY(26px);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}.words a:last-child{margin:0}.open .words a{transform:none;opacity:1}.open .words a:nth-child(1){transition-delay:0.00s}.open .words a:nth-child(2){transition-delay:0.05s}.open .words a:nth-child(3){transition-delay:0.10s}.open .words a:nth-child(4){transition-delay:0.15s}.open .words a:nth-child(5){transition-delay:0.20s}.open .words a:nth-child(6){transition-delay:0.25s}
 .head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.lanes ul{--h:46vw}.lanes ul:nth-child(2){--h:84vw}
-#top h1{font-size:11vw;line-height:1}#top h1 br{display:inline}#top h1 span+span{margin-top:.35em}
+#top h1{font-size:9.2vw;line-height:1}#top h1 br{display:inline}#top h1 span+span{margin-top:.35em}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}.clip{font-size:14px}
 .reel{--f:min(80vh,118vw);flex-wrap:wrap;padding:0 6px}.reel .clip{order:-1;margin:0 20vw}.reel button.sc{height:auto;width:calc((100% - 30px)/6)}
 .me{height:186cqw}.me .ph{object-position:17% 50%}.me h2{right:5cqw;top:6cqw;font-size:13.7cqw}.me .who{right:5cqw;top:auto;bottom:39cqw}.me .row img{width:32cqw}.soc{right:5cqw;bottom:15cqw}
@@ -170,7 +174,7 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
 <nav class="nav" aria-label="Main"><a class="logo" href="#top" aria-label="DIMS Creative Lab, back to top"><svg viewBox="254 242 516 540" aria-hidden="true"><g fill="none" stroke="#faf7f2" stroke-width="72" stroke-linecap="round"><circle cx="434" cy="602" r="144"/><path d="M578 278V746"/></g><circle cx="722" cy="734" r="48" fill="#f2552f"/></svg></a><button class="mb" aria-expanded="false" aria-controls="words" aria-label="Menu"><i></i><i></i></button><div class="words" id="words"><a href="#video">AI video</a><a href="#agents">AI agents</a><a href="#world">3D world</a><a href="#design">Design</a><a href="#social">Social media</a><a href="#contact">Contact</a></div></nav>
 
 <header id="top" class="hi"><video src="v/hero.mp4" poster="v/hero.webp" autoplay muted loop playsinline aria-label="A black Ford Mustang forms out of smoke, then a black Stingray lights up in a studio"></video>
-  <div><h1><span>Hi, I’m Rizky <br>Dimas Pratama.</span><span>This is <br>what I make.</span></h1><a class="btn o" href="#work">See my work</a></div>
+  <div><h1 aria-label="Hi, I’m Rizky Dimas Pratama. This is what I make."><span>Hi, I’m <span class="n">Rizky <br>Dimas Pratama</span>.</span><span>This is <br>what I make.</span></h1><a class="btn o" href="#work">See my work</a></div>
   <span class="tiny">Concept film, made with AI</span>
 </header>
 
@@ -307,7 +311,9 @@ if(still)openC(soc[0]);else setInterval(()=>{if(seen&&free)openC(soc[turn=(turn+
 soc.forEach(a=>{a.addEventListener('pointerenter',()=>{free=false;openC(a)});a.addEventListener('focus',()=>{free=false;openC(a)});a.addEventListener('blur',()=>free=true)});$('.soc').addEventListener('pointerleave',()=>{free=true;turn=soc.findIndex(x=>x.classList.contains('on'))});
 
 /* opening words: on screen when the page opens, gone after a few seconds, then back whenever the cursor is in the middle. Touch: a tap brings them back */
-{const T=$('#top');let tm=0,intro=true;const hi=(on,ms)=>{clearTimeout(tm);T.classList.toggle('hi',on);if(on&&ms)tm=setTimeout(()=>T.classList.remove('hi'),ms)};
+{const T=$('#top');let tm=0,intro=true,gone=0,k=0;const nm=T.querySelector('.n');for(const t of[...nm.childNodes])if(t.nodeType===3){const s=document.createElement('template');s.innerHTML=t.data.replace(/\S/g,c=>`<i style="--k:${k++}"><b>${c}</b><b>${c}</b></i>`);t.replaceWith(s.content)}
+/* the name rolls again each time the words come back */
+const hi=(on,ms)=>{clearTimeout(tm);const was=T.classList.contains('hi');if(was&&!on)gone=performance.now();if(on&&!was&&performance.now()-gone>900)nm.querySelectorAll('b').forEach(b=>b.getAnimations().forEach(a=>{a.cancel();a.play()}));T.classList.toggle('hi',on);if(on&&ms)tm=setTimeout(()=>hi(false),ms)};
 const mid=e=>{const q=T.getBoundingClientRect(),x=(e.clientX-q.left)/q.width-.5,y=(e.clientY-q.top)/q.height-.5;return (x/.4)**2+(y/.34)**2<1};
 hi(true);setTimeout(()=>{intro=false;if(!T.querySelector('.btn:hover'))hi(false)},5000);
 T.addEventListener('pointermove',e=>{if(!intro&&e.pointerType!=='touch')hi(mid(e))});T.addEventListener('pointerleave',e=>{if(!intro&&e.pointerType!=='touch')hi(false)});
