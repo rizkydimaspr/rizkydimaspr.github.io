@@ -27,12 +27,13 @@ section{padding:clamp(96px,8vw,130px) 0 0}.in{max-width:1480px;margin:0 auto;pad
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* navigation: words floating on the page, no bar. The word you are at, or point at, stretches */
-.nav{--sh:0 0 3px rgba(0,0,0,.45),0 0 12px rgba(0,0,0,.6),0 0 28px rgba(0,0,0,.6);position:fixed;z-index:40;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);pointer-events:none}
-.nav a,.nav button{pointer-events:auto}.logo svg{height:46px;width:auto;display:block;filter:drop-shadow(0 0 7px rgba(0,0,0,.65));transition:transform .25s}.logo:hover svg{transform:scale(1.1)}
-.words{display:flex;align-items:center;font:800 clamp(20px,1.95vw,31px)/1 Anybody,"Arial Black",sans-serif;letter-spacing:-.01em}
-.words a{padding:14px clamp(9px,1.35vw,21px);text-decoration:none;white-space:nowrap;font-stretch:62%;text-shadow:var(--sh);transition:font-stretch .45s cubic-bezier(.2,.8,.2,1),color .25s}.words a:last-child{margin-right:calc(-1*clamp(9px,1.35vw,21px))}
-.words a.on{color:var(--orange);font-stretch:150%}.words:hover a.on:not(:hover){font-stretch:62%}.words a:hover,.words a:focus-visible{font-stretch:150%}
+/* navigation: words floating on the page, no bar. The dot of the logo leaps to the word, and the word rolls over where it lands */
+.nav{position:fixed;z-index:40;top:0;left:0;right:0;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);pointer-events:none}
+.nav a,.nav button{pointer-events:auto}.logo svg{height:46px;width:auto;display:block;filter:drop-shadow(0 0 7px rgba(0,0,0,.65))}.js .logo circle:last-child{opacity:0}
+.dot{position:absolute;z-index:3;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#f2552f;box-shadow:0 0 8px rgba(0,0,0,.45);pointer-events:none}
+.words{display:flex;align-items:center;font:800 clamp(19px,1.9vw,30px)/1.2 Anybody,"Arial Black",sans-serif;font-stretch:72%;letter-spacing:-.005em}
+.words a{padding:12px clamp(10px,1.45vw,23px);text-decoration:none;white-space:nowrap;filter:drop-shadow(0 0 5px rgba(0,0,0,.6))}.words a:last-child{margin-right:calc(8px - clamp(10px,1.45vw,23px))}
+.words i{display:inline-block;overflow:hidden;height:1.2em;vertical-align:bottom;font-style:normal}.words b{display:block;font-weight:inherit;transition:transform .42s cubic-bezier(.6,0,.1,1) calc(var(--k)*20ms)}.words b+b{color:var(--orange)}.words .on b{transform:translateY(-100%)}
 .mb{display:none}
 
 /* opening: name in the middle of the car film */
@@ -151,7 +152,7 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
 @media(max-width:900px){:root{--nav:76px}.logo,.mb{position:relative;z-index:2}.logo svg{height:42px}
 .mb{display:block;width:54px;height:54px;border:0;border-radius:50%;background:var(--orange);cursor:pointer;position:relative}.mb i{position:absolute;left:16px;width:22px;height:3px;background:#000;transition:transform .3s}.mb i:first-child{top:21px}.mb i+i{top:30px}.open .mb{background:#fff}.open .mb i:first-child{transform:translateY(4.5px) rotate(45deg)}.open .mb i+i{transform:translateY(-4.5px) rotate(-45deg)}
 .words{position:fixed;inset:0;height:100vh;height:100dvh;background:#000;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:76px var(--gut) 24px;font-size:clamp(38px,13vw,84px);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}.open .words{visibility:visible;opacity:1}
-.words a{padding:6px 0;pointer-events:auto;text-shadow:none;font-stretch:70%;transform:translateY(26px);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s,font-stretch .4s}.words a.on,.words a:hover{font-stretch:105%}.open .words a{transform:none;opacity:1}.open .words a:nth-child(1){transition-delay:0.00s}.open .words a:nth-child(2){transition-delay:0.05s}.open .words a:nth-child(3){transition-delay:0.10s}.open .words a:nth-child(4){transition-delay:0.15s}.open .words a:nth-child(5){transition-delay:0.20s}.open .words a:nth-child(6){transition-delay:0.25s}
+.words a{padding:6px 0;pointer-events:auto;filter:none;margin:0;transform:translateY(26px);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}.words a:last-child{margin:0}.open .words a{transform:none;opacity:1}.open .words a:nth-child(1){transition-delay:0.00s}.open .words a:nth-child(2){transition-delay:0.05s}.open .words a:nth-child(3){transition-delay:0.10s}.open .words a:nth-child(4){transition-delay:0.15s}.open .words a:nth-child(5){transition-delay:0.20s}.open .words a:nth-child(6){transition-delay:0.25s}
 .head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.lanes ul{--h:46vw}.lanes ul:nth-child(2){--h:84vw}
 #top h1{font-size:12.4vw;line-height:1}#top h1 br{display:inline}#top h1 span+span{margin-top:.35em}
@@ -322,9 +323,22 @@ $$('.world').forEach(w=>near2.observe(w));
 
 /* navigation shows the category you are in */
 const spy=[...$$('[data-spy]')],nav=$('.nav');let cur_='';
-const mark=()=>{let id='';for(const s of spy)if(s.getBoundingClientRect().top<innerHeight*.45)id=s.id;if(spy.at(-1).getBoundingClientRect().bottom<innerHeight*.45)id='contact';if(id===cur_)return;cur_=id;nav.querySelectorAll('.words a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id))};
+/* the dot: home is the logo; it leaps to the word under the cursor, or else to the section on screen */
+const W=[...$$('.words a')],dot=document.createElement('span'),homeDot=$('.logo circle:last-child');let over=null,at,land=0;dot.className='dot';nav.append(dot);nav.classList.add('js');
+W.forEach(a=>{const t=a.textContent;a.setAttribute('aria-label',t);a.innerHTML=`<span aria-hidden="true">${[...t].map((c,i)=>c===' '?'&nbsp;':`<i style="--k:${i}"><b>${c}</b><b>${c}</b></i>`).join('')}</span>`;
+a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){over=a;aim()}});a.addEventListener('focus',()=>{if(a.matches(':focus-visible')){over=a;aim()}});a.addEventListener('blur',()=>{over=null;aim()})});
+$('.words').addEventListener('pointerleave',()=>{over=null;aim()});
+const spot=a=>{const r=(a?a.firstChild:homeDot).getBoundingClientRect();return a?[r.right+8,r.bottom-r.height*.27]:[r.left+r.width/2,r.top+r.height/2]};
+const rest=()=>{const[x,y]=spot(innerWidth>900?at:null);dot.style.left=x+'px';dot.style.top=y+'px'};
+function aim(){const a=over||W.find(w=>w.hash==='#'+cur_)||null;if(a===at)return;clearTimeout(land);W.forEach(w=>w!==a&&w.classList.remove('on'));const p=dot.getBoundingClientRect(),x0=p.left+p.width/2,y0=p.top+p.height/2;dot.getAnimations().forEach(n=>n.cancel());at=a;rest();
+  if(still||innerWidth<=900){a?.classList.add('on');return}
+  const dx=x0-parseFloat(dot.style.left),dy=y0-parseFloat(dot.style.top),h=Math.min(34,Math.abs(dx)*.16+12),K=[];
+  for(let i=0;i<=14;i++){const t=i/14,e=t*t*(3-2*t);K.push({offset:t*.72,transform:`translate(${dx*(1-e)}px,${dy*(1-e)-4*h*t*(1-t)}px) scale(${1+.35*Math.sin(Math.PI*t)},${1-.18*Math.sin(Math.PI*t)})`})}
+  K.push({offset:.76,transform:'scale(1.55,.55)'},{offset:.87,transform:'translateY(-7px)'},{offset:1,transform:'none'});dot.animate(K,{duration:620});if(a)land=setTimeout(()=>a.classList.add('on'),430)}
+addEventListener('resize',rest);document.fonts?.ready.then(rest);
+const mark=()=>{let id='';for(const s of spy)if(s.getBoundingClientRect().top<innerHeight*.45)id=s.id;if(spy.at(-1).getBoundingClientRect().bottom<innerHeight*.45)id='contact';if(id===cur_)return;cur_=id;aim()};
 /* small screens: one round button opens the words over the whole screen */
-const mb=$('.mb'),menu=on=>{nav.classList.toggle('open',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Close menu':'Menu');document.documentElement.style.overflow=on?'hidden':''};
+const mb=$('.mb'),menu=on=>{nav.classList.toggle('open',on);mb.setAttribute('aria-expanded',on);mb.setAttribute('aria-label',on?'Close menu':'Menu');document.documentElement.style.overflow=on?'hidden':'';rest()};
 mb.onclick=()=>menu(!nav.classList.contains('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu(false)));addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});matchMedia('(min-width:901px)').addEventListener('change',()=>menu(false));
 
 /* the fence walks past while you scroll, until you take hold of it */
