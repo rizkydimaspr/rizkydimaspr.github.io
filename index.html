@@ -189,7 +189,7 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
   <div class="world tall" data-world="office/index.html" data-title="DCL office simulation" style="background-image:url(i/dcl.webp)"></div>
 </div></section>
 
-<section id="world" data-spy><div class="in"><div class="head"><h2>A village built by the comment section</h2><div><p>This is the set of my animated series. Viewers ask for a building and the most liked comment gets built. The top episode drew 175.8K views and 1,997 comments.</p><p>Move your cursor over the village to wake it, then click a road and your villager walks there.</p></div></div>
+<section id="world" data-spy><div class="in"><div class="head"><h2>A village built by the comment section</h2><div><p>This is the set of my animated series. Viewers ask for a building and the most liked comment gets built. The top episode drew 175.8K views and 1,997 comments.</p><p id="wake">Move your cursor over the village to wake it, then click a road and your villager walks there.</p></div></div>
   <div class="world guard" data-world="village/index.html" data-title="3D world" style="background-image:url(i/desa.webp)"></div>
   <div class="links"><a class="btn" href="https://rizkydimaspr.github.io/desa-hustle/">Open the full village</a><a class="btn" href="https://www.tiktok.com/@hustlestory.id/video/7711225850913606932">Watch the top episode</a></div>
 </div></section>
@@ -307,7 +307,8 @@ T.addEventListener('pointermove',e=>{if(!intro&&e.pointerType!=='touch')hi(mid(e
 if(!matchMedia('(hover:hover)').matches)T.addEventListener('click',e=>{if(!intro&&!e.target.closest('a'))hi(!T.classList.contains('hi'),6000)})}
 
 /* the two worlds load when they come near */
-const near2=new IntersectionObserver(es=>es.forEach(({target:w,isIntersecting:on})=>{if(!on)return;near2.unobserve(w);const f=document.createElement('iframe');f.src=w.dataset.world;f.title=w.dataset.title;f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');w.append(f);
+const gl3d=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}};
+const near2=new IntersectionObserver(es=>es.forEach(({target:w,isIntersecting:on})=>{if(!on)return;near2.unobserve(w);if(w.dataset.world.startsWith('village')&&!gl3d()){w.classList.remove('guard');$('#wake').textContent='Your browser has 3D switched off, so this is a picture of the village.';return}const f=document.createElement('iframe');f.src=w.dataset.world;f.title=w.dataset.title;f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');w.append(f);
   /* any cursor movement on the page itself means the cursor has left the world: let it sleep */
   const say=m=>f.contentWindow?.postMessage(m,'*');let told=0;for(const n of['pointermove','pointerover'])document.addEventListener(n,e=>{if(e.pointerType==='mouse'&&e.target!==f&&e.timeStamp-told>250){told=e.timeStamp;say('sleep')}},{passive:true});
   if(w.classList.contains('guard')){const c=document.createElement('button');c.className='cover';c.innerHTML='<span class="btn o">Tap to play</span>';const d=document.createElement('button');d.className='btn done';d.textContent='Done playing';c.onclick=()=>{w.classList.add('live');f.contentWindow.postMessage('wake','*')};d.onclick=()=>{w.classList.remove('live');f.contentWindow.postMessage('sleep','*')};w.append(c,d)}}),{rootMargin:'500px'});
