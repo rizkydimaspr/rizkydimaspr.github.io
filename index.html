@@ -118,7 +118,7 @@ section{padding:clamp(96px,8vw,130px) 0 0}.in{max-width:1480px;margin:0 auto;pad
 
 /* playable worlds */
 .world{position:relative;height:min(84vh,820px);background:var(--up) center/cover no-repeat}
-.world iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.world.space,.world.tall.space{height:min(calc(100vh - var(--nav)),900px);height:min(calc(100svh - var(--nav)),900px);background-color:#000}.world iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .world .cover{position:absolute;inset:0;width:100%;border:0;background:rgba(0,0,0,.35);display:none;place-items:center;cursor:pointer}
 .world .done{position:absolute;right:0;bottom:-48px;display:none}
 @media(pointer:coarse){.world.guard .cover{display:grid}.world.guard.live .cover{display:none}.world.guard.live .done{display:inline-flex}.world.guard.live{margin-bottom:60px}}
@@ -185,7 +185,7 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
 <section><div class="in">
   <ul class="cats" id="work">
     <li><a href="#video"><b>AI video</b><span>Cars out of smoke, houses out of bare ground</span><img src="v/mustang.webp" alt=""></a></li>
-    <li><a href="#agents"><b>AI agents</b><span>16 AI colleagues you can meet on a video call</span><img src="i/dcl.webp" alt=""></a></li>
+    <li><a href="#agents"><b>AI agents</b><span>16 AI colleagues you can meet on a video call</span><img src="i/space.webp" alt=""></a></li>
     <li><a href="#world"><b>3D world</b><span>A village you can walk through</span><img src="i/desa.webp" alt=""></a></li>
     <li><a href="#design"><b>Design</b><span>Launch campaigns, posters, banners and a very long fence</span><img src="i/plan.webp" alt=""></a></li>
     <li><a href="#social"><b>Social media</b><span>1.1 million views on one Reel</span><img src="v/x_level.webp" alt=""></a></li>
@@ -197,9 +197,9 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
   <div class="in"><p class="note">Property films start from pictures supplied by the client. Car films are personal concepts, not commissioned by any car brand or team.</p></div>
 </section>
 
-<section id="agents" data-spy><div class="in"><div class="head"><h2>The office where AI agents clock in</h2><div><p>DIMS Creative Lab runs its content work through 16 AI agents with names, desks and jobs. Each one has its own brain, and all work stops at the owner’s desk before it goes out. Pick a topic and join them on a video call.</p></div></div>
-  <div class="world tall" data-world="office/index.html" data-title="DCL office simulation" style="background-image:url(i/dcl.webp)"></div>
-</div></section>
+<section id="agents" data-spy><div class="in"><div class="head"><h2>AI Space, where 16 agents work</h2><div><p>This is how DIMS Creative Lab runs its content work. Every agent has its own brain and its own job, and all work stops at the owner’s desk before it goes out. Join them on a video call, or press any planet.</p></div></div></div>
+  <div class="world tall space" data-world="space/index.html" data-title="AI Space" style="background-image:url(i/space.webp)"></div>
+</section>
 
 <section id="world" data-spy><div class="in"><div class="head"><h2>A village built by the comment section</h2><div><p>This is the set of my animated series. Viewers ask for a building and the most liked comment gets built. The top episode drew 175.8K views and 1,997 comments.</p><p id="wake">Move your cursor over the village to wake it, then click a road and your villager walks there.</p></div></div>
   <div class="world guard" data-world="village/index.html" data-title="3D world" style="background-image:url(i/desa.webp)"></div>
@@ -325,6 +325,8 @@ hi(true);setTimeout(()=>{intro=false;if(!T.querySelector('.btn:hover'))hi(false)
 T.addEventListener('pointermove',e=>{if(!intro&&e.pointerType!=='touch')hi(mid(e))});T.addEventListener('pointerleave',e=>{if(!intro&&e.pointerType!=='touch')hi(false)});
 if(!matchMedia('(hover:hover)').matches)T.addEventListener('click',e=>{if(!intro&&!e.target.closest('a'))hi(!T.classList.contains('hi'),6000)})}
 
+/* a panel opens in AI Space: bring all of it below the menu */
+addEventListener('message',e=>{const f=$('.space iframe');if(e.data!=='space-open'||e.source!==f?.contentWindow)return;const r=f.getBoundingClientRect(),n=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav')),d=r.bottom>innerHeight?r.bottom-innerHeight:r.top<n?r.top-n:0;if(d)scrollBy({top:d,behavior:still?'auto':'smooth'})});
 /* the two worlds load when they come near */
 const gl3d=()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}};
 const near2=new IntersectionObserver(es=>es.forEach(({target:w,isIntersecting:on})=>{if(!on)return;near2.unobserve(w);if(w.dataset.world.startsWith('village')&&!gl3d()){w.classList.remove('guard');$('#wake').textContent='Your browser has 3D switched off, so this is a picture of the village.';return}const f=document.createElement('iframe');f.src=w.dataset.world;f.title=w.dataset.title;f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');w.append(f);
