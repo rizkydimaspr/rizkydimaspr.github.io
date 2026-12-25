@@ -78,12 +78,13 @@ section{padding:clamp(96px,8vw,130px) 0 0}.in{max-width:1480px;margin:0 auto;pad
 .sky{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:calc((100cqw - 88px)/12*.5625 - 3.5px);gap:8px}
 .sky>*{grid-area:var(--a);aspect-ratio:auto;width:100%;height:100%}.sky:has(.pop) .clip:not(.pop){opacity:.35}.sky .tile{font-size:4.3cqw;padding:0 1.6cqw}
 .note{color:var(--soft);max-width:70ch;padding-top:clamp(28px,4vw,60px)}
-/* design: three level rows gliding past each other; big prints in the middle, posts and brochures above and below. Nothing is cropped */
-.lanes{display:grid;gap:14px;overflow:clip;padding:2vw 0;margin-top:clamp(20px,3vw,50px)}
-.lanes ul{--h:18vw;display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:run var(--t) linear infinite}.lanes ul:nth-child(2){--h:32vw;animation-direction:reverse}
+/* design in two groups: one tall row of printed work, two rows of posts. Nothing is cropped */
+.grp{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 26px;margin-top:clamp(30px,4vw,60px);margin-bottom:clamp(14px,1.6vw,24px)}.lanes+.grp{margin-top:clamp(52px,7vw,110px)}.grp h3{margin:0;font-size:clamp(30px,3.7vw,56px)}.grp p{color:var(--soft)}
+.lanes{display:grid;gap:14px;overflow:clip;padding:2vw 0}
+.lanes ul{--h:18vw;display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:run var(--t) linear infinite}.lanes ul:nth-child(2){animation-direction:reverse}.lanes.big ul{--h:30vw}
 .lanes li{height:var(--h);flex:none;margin-right:clamp(14px,1.6vw,30px);position:relative;transition:transform .25s}.lanes:hover ul,.lanes:focus-within ul{animation-play-state:paused}.lanes ul:hover{z-index:3}.lanes ul{position:relative}
-.lanes button{display:block;height:100%;aspect-ratio:var(--r);border:0;padding:0;background:var(--up);cursor:pointer;overflow:hidden}.lanes ul:nth-child(odd) button{border-radius:1.1vw}
-.lanes img,.lanes video{width:100%;height:100%;object-fit:cover}.lanes li:hover{transform:scale(1.14);z-index:4}.lanes ul:nth-child(2) li:hover{transform:scale(1.05)}.lanes li:hover button{outline:4px solid var(--orange)}
+.lanes button{display:block;height:100%;aspect-ratio:var(--r);border:0;padding:0;background:var(--up);cursor:pointer;overflow:hidden}.lanes button{border-radius:1.1vw}.lanes.big button{border-radius:0}
+.lanes img,.lanes video{width:100%;height:100%;object-fit:cover}.lanes li:hover{transform:scale(1.14);z-index:4}.lanes.big li:hover{transform:scale(1.05)}.lanes li:hover button{outline:4px solid var(--orange)}
 /* social: numbers first, films playing inside the digits */
 #social{background:#000;margin-top:clamp(64px,8vw,130px);padding-bottom:clamp(20px,3vw,40px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -158,7 +159,7 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
 .words{position:fixed;inset:0;height:100vh;height:100dvh;background:#000;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:76px var(--gut) 24px;font-size:clamp(38px,13vw,84px);visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}.open .words{visibility:visible;opacity:1}
 .words a{padding:6px 0;pointer-events:auto;filter:none;margin:0;transform:translateY(26px);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}.words a:last-child{margin:0}.open .words a{transform:none;opacity:1}.open .words a:nth-child(1){transition-delay:0.00s}.open .words a:nth-child(2){transition-delay:0.05s}.open .words a:nth-child(3){transition-delay:0.10s}.open .words a:nth-child(4){transition-delay:0.15s}.open .words a:nth-child(5){transition-delay:0.20s}.open .words a:nth-child(6){transition-delay:0.25s}
 .head{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.lanes ul{--h:46vw}.lanes ul:nth-child(2){--h:84vw}
+@media(max-width:700px){.lanes ul{--h:58vw}.lanes.big ul{--h:84vw}
 #top h1{font-size:9.2vw;line-height:1}#top h1 br{display:inline}#top h1 span+span{margin-top:.35em}
 .wall{grid-template-columns:repeat(2,minmax(0,1fr))}.clip{font-size:14px}
 .reel{--f:min(80vh,118vw);flex-wrap:wrap;padding:0 6px}.reel .clip{order:-1;margin:0 20vw}.reel button.sc{height:auto;width:calc((100% - 30px)/6)}
@@ -205,10 +206,13 @@ dialog div{display:flex;justify-content:space-between;gap:20px;align-items:cente
   <div class="links"><a class="btn" href="https://rizkydimaspr.github.io/desa-hustle/">Open the full village</a><a class="btn" href="https://www.tiktok.com/@hustlestory.id/video/7711225850913606932">Watch the top episode</a></div>
 </div></section>
 
-<section id="design" data-spy><div class="in"><div class="head"><h2>From one Instagram post to a 157 metre fence</h2><div><p>Launch campaigns, feeds, brochures, banners and posters. Made with a team of freelance designers under my direction.</p></div></div></div>
+<section id="design" data-spy><div class="in"><div class="head"><h2>From one Instagram post to a 157 metre fence</h2><div><p>Launch campaigns for print and for social media. Made with a team of freelance designers under my direction.</p></div></div>
+  <div class="grp"><h3>Printed</h3><p>Fences, street banners, posters and brochures.</p></div></div>
 <div class="fence" id="fence" tabindex="0" role="region" aria-label="Roadside fence design, scrolls sideways"><div><img src="i/h1.webp" width="3020" height="250" alt="Hoarding panels: Above The Ordinary and the home types"><img src="i/h2.webp" width="3020" height="250" alt="Hoarding panels: facilities and contact"><img src="i/h3.webp" width="3020" height="250" alt="Hoarding panels: Where Luxury Feels Like Home"><img src="i/h4.webp" width="2920" height="250" alt="Hoarding panels: Visit Our Marketing Gallery"></div></div>
-<div class="in cap"><span>Drag sideways to follow the fence. Click any piece below to see it in full.</span><a class="btn" href="https://claude.ai/artifact/PYpSNn2pXiDsz9xkdoKvpQ">Walk it in 3D</a></div>
-<div class="lanes" id="lanes"></div></section>
+<div class="in cap"><span>Drag sideways to follow the fence. Click any piece to see it in full.</span><a class="btn" href="https://claude.ai/artifact/PYpSNn2pXiDsz9xkdoKvpQ">Walk it in 3D</a></div>
+<div class="lanes big" id="print"></div>
+<div class="in grp"><h3>Posted</h3><p>Feed posts and animated stories, made for the phone.</p></div>
+<div class="lanes" id="posts"></div></section>
 
 <section id="social" data-spy><div class="in">
   <h2>A whole residence, introduced in two minutes</h2></div>
@@ -259,12 +263,14 @@ const LOGOS=[['xplay','XPlay Games','r'],['aruna','Aruna Residence'],['excellent
 $('#glide').innerHTML=[0,1,2].map(k=>`<ul${k?' aria-hidden="true"':''}>${LOGOS.map(([f,n,c=''])=>`<li><img class="${c}" src="logo/${f}.webp" alt="${k?'':n}"></li>`).join('')}</ul>`).join('');
 const TOOLS=[['claude','Claude'],['gemini','Gemini'],['chatgpt','ChatGPT'],['flow','Google Flow'],['higgsfield','Higgsfield'],['elevenlabs','ElevenLabs'],['capcut','CapCut'],['canva','Canva']];
 $('#tools').innerHTML=[0,1,2].map(k=>`<ul${k?' aria-hidden="true"':''}>${TOOLS.map(([f,n])=>`<li>${f?`<img src="logo/t-${f}.webp" alt="">`:''}${n}</li>`).join('')}</ul>`).join('');
-/* three rows of [file, width/height]. No client names on purpose; "v:" is an animated post */
-const LANES=[[['feed-loc',.8],['m2',.8],['gs3',.704],['a5',.8],['mny',.8],['ar3',.8],['mbr',.705],['gs1',.8],['green',.8]],
-[['b5',.2],['b1',.2],['plan',1.625],['u1',.2],['b2',.2],['v:an1',.5625],['b3',.2],['intro',2.414],['b4',.2],['b6',.2],['poster-p',.5],['u2',.2],['v:an2',.5625]],
-[['gs2',.8],['a6',.8],['mbb',.705],['mstr',.8],['feed-lap',.8],['m300',.8],['gs4',.704],['mkel',.8],['mmud',.8]]];
-const piece=([f,q],c)=>{const v=f.startsWith('v:'),n=v?f.slice(2):f,hide=c?'tabindex="-1" aria-hidden="true" ':'';return`<li><button ${hide}data-${v?'v':'i'}="${v?`v/${n}.mp4`:`i/${n}.webp`}" data-t="" aria-label="Open ${v?'animated post':q<.3?'street banner':q>1?'wide print':'printed or posted design'}" style="--r:${q}">${v?`<video data-lazy="v/${n}.mp4" poster="v/${n}.webp" muted loop playsinline preload="none"></video>`:`<img src="i/${n}.webp" alt="">`}</button></li>`};
-$('#lanes').innerHTML=LANES.map((a,k)=>`<ul style="--t:${[80,120,88][k]}s">${[0,1].map(c=>a.map((x,i)=>piece(x,c)+(k===1&&i===8?'<li><div class="more">Many<br>more</div></li>':'')).join('')).join('')}</ul>`).join('');
+/* [file, width/height]. No client names on purpose; "v:" is an animated post */
+const PRINT=[['b5',.2],['b1',.2],['plan',1.625],['u1',.2],['gs3',.704],['b2',.2],['mbr',.705],['b3',.2],['intro',2.414],['b4',.2],['gs4',.704],['b6',.2],['poster-p',.5],['u2',.2],['mbb',.705]],
+POSTS=[[['feed-loc',.8],['m2',.8],['v:an1',.5625],['a5',.8],['mny',.8],['ar3',.8],['gs1',.8],['green',.8]],[['gs2',.8],['a6',.8],['mstr',.8],['feed-lap',.8],['v:an2',.5625],['m300',.8],['mkel',.8],['mmud',.8]]];
+const piece=([f,q],c)=>{const v=f.startsWith('v:'),n=v?f.slice(2):f,hide=c?'tabindex="-1" aria-hidden="true" ':'';return`<li><button ${hide}data-${v?'v':'i'}="${v?`v/${n}.mp4`:`i/${n}.webp`}" data-t="" aria-label="Open ${v?'animated post':q<.3?'street banner':q>1?'wide print':PRINT.some(x=>x[0]===f)?'printed piece':'feed post'}" style="--r:${q}">${v?`<video data-lazy="v/${n}.mp4" poster="v/${n}.webp" muted loop playsinline preload="none"></video>`:`<img src="i/${n}.webp" alt="" loading="lazy">`}</button></li>`};
+const lane=(a,t)=>`<ul style="--t:${t}s">${[0,1].map(c=>a.map(x=>piece(x,c)).join('')+'<li><div class="more">Many<br>more</div></li>').join('')}</ul>`;
+$('#print').innerHTML=lane(PRINT,120);$('#posts').innerHTML=lane(POSTS[0],90)+lane(POSTS[1],104);
+/* the rows stand still while they are off screen */
+const glides=new IntersectionObserver(es=>es.forEach(e=>e.target.querySelectorAll('ul').forEach(u=>u.style.animationPlayState=e.isIntersecting?'':'paused')));$$('.lanes').forEach(x=>glides.observe(x));
 
 /* main film and its scenes, [second, size] */
 const SC=[[3,.34],[18,.45],[52,.58],0,[57,.58],[88,.45],[107,.34]];
@@ -351,7 +357,7 @@ mb.onclick=()=>menu(!nav.classList.contains('open'));nav.querySelectorAll('a').f
 const fe=$('#fence');let held=still;for(const x of['pointerdown','wheel','keydown','touchstart'])fe.addEventListener(x,e=>{if(x!=='wheel'||Math.abs(e.deltaX)>Math.abs(e.deltaY))held=true},{passive:true});
 const walk=()=>{mark();if(held)return;const r=fe.getBoundingClientRect(),p=(innerHeight-r.top)/(innerHeight+r.height);if(p>0&&p<1)fe.scrollLeft=p*(fe.scrollWidth-fe.clientWidth)*.55};
 /* the menu has no bar, so writing dissolves just before it reaches the menu. Pictures and films pass behind it untouched */
-const ink=[...$$('#top>div,.who2>*,.cats li,.in>h2,.head,.note,.in>.links,.in>.vt,.cap,.say,.figs>div,.me h2,.me .who,.soc,footer')];let inkQ=false;
+const ink=[...$$('#top>div,.who2>*,.cats li,.in>h2,.head,.note,.in>.links,.in>.vt,.cap,.say,.figs>div,.me h2,.me .who,.soc,.grp,footer')];let inkQ=false;
 const melt=()=>{inkQ=false;const y=parseFloat(getComputedStyle(nav).height)-16;ink.map(e=>[e,e.getBoundingClientRect()]).forEach(([e,b])=>{const a=y-b.top,m=a>-34&&b.bottom>0?`linear-gradient(transparent ${a.toFixed()}px,#000 ${(a+34).toFixed()}px)`:'';if(e._m!==m){e._m=m;e.style.webkitMaskImage=e.style.maskImage=m}})};
 const meltQ=()=>{if(!inkQ){inkQ=true;requestAnimationFrame(melt)}};addEventListener('scroll',meltQ,{passive:true});addEventListener('resize',meltQ);melt();
 addEventListener('scroll',walk,{passive:true});walk();
